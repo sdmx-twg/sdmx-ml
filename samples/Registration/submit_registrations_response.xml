@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <mes:RegistryInterface xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-				xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v3_1/message"
-				xmlns:reg="http://www.sdmx.org/resources/sdmxml/schemas/v3_1/registry"
-				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_1/common"
-				xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v3_1/message ../../schemas/SDMXMessage.xsd">
+				xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/message"
+				xmlns:reg="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/registry"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/common"
+				xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/message ../../schemas/SDMXMessage.xsd">
 	<mes:Header>
 		<mes:ID>REG_RESP_001</mes:ID>
 		<mes:Test>false</mes:Test>
