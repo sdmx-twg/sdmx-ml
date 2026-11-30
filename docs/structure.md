@@ -4849,7 +4849,7 @@ data structure definition components.
 Content:
 
 ```text
-(Dataflow | Dimension+ | Group | Observation)
+(Dataflow | Dimension+ | Group | TimeSeries | Observation)
 ```
 
 Element Documentation:
@@ -4859,6 +4859,7 @@ Element Documentation:
 | Dataflow    | EmptyType                            | This means that the value of the attribute varies per dataflow. It is the data modeller's responsibility to design or use non-overlapping dataflows that do not have observations in common, otherwise the integrity of dataflow-specific attribute values is not assured by the model, e.g. when querying those data through its DSD.                |
 | Dimension   | OptionalLocalDimensi onReferenceType | This is used to reference dimensions in the data structure definition on which the value of this attribute depends. An attribute using this relationship can be either a group, series (or section), or observation level attribute. The attachment level of the attribute will be determined by the data format and which dimensions are referenced. |
 | Group       | IDType                               | This is used as a convenience to referencing all of the dimension defined by the referenced group. The attribute will also be attached to this group.                                                                                                                                                                                                 |
+| TimeSeries  | EmptyType                            | This is used to specify that the value of the attribute depends on the time series, i.e. on all of the dimensions except the time dimension. An attribute with this relationship will always be treated as a series level attribute. Where a dataflow uses only a subset of the dimensions of the data structure definition, the attribute relates to all of the dimensions used by the dataflow except the time dimension, and is therefore always relevant for the dataflow. This relationship must not be used if the data structure definition does not define a time dimension. |
 | Observation | EmptyType                            | This is used to specify that the value of the attribute is dependent upon the observed value. An attribute with this relationship will always be treated as an observation level attribute.                                                                                                                                                           |
 
 **OptionalLocalDimensionReferenceType:**

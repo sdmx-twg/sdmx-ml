@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!--
+	Example of the TimeSeries attribute relationship.
+
+	TITLE and UNIT_MULT are attached to the time series (all dimensions except TIME_PERIOD).
+	The dataflow EXR_NO_SUFFIX only uses a subset of the dimensions (EXR_SUFFIX is excluded).
+	Because TITLE and UNIT_MULT relate to the time series rather than to an explicit list of
+	dimensions, they remain relevant for the dataflow; they then relate to FREQ, CURRENCY,
+	CURRENCY_DENOM and EXR_TYPE.
+
+	By contrast, COLLECTION is attached to an explicit list of dimensions including EXR_SUFFIX,
+	so it is not included in the dataflow EXR_NO_SUFFIX.
+
+	The TimeSeries relationship must not be used if the data structure definition has no
+	time dimension.
+-->
+<mes:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+				xmlns:xml="http://www.w3.org/XML/1998/namespace"
+				xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/message"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/structure"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/common"
+				xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/message https://xml.sdmx.org/3.2/SDMXMessage.xsd">
+	<mes:Header>
+        <mes:ID>IREF262604</mes:ID>
+        <mes:Test>false</mes:Test>
+        <mes:Prepared>2026-11-30T00:00:00Z</mes:Prepared>
+        <mes:Sender id="Unknown" />
+        <mes:Receiver id="not_supplied" />
+    </mes:Header>
+    <mes:Structures>
+        <str:Dataflows>
+            <str:Dataflow urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ECB:EXR_NO_SUFFIX(1.0)" isExternalReference="false" agencyID="ECB" id="EXR_NO_SUFFIX" version="1.0">
+                <com:Name xml:lang="en">ECB Exchange Rates (without series variation suffix)</com:Name>
+                <str:Structure>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ECB:ECB_EXR_TS(1.0)</str:Structure>
+                <str:DimensionConstraint>
+                    <str:Dimension>FREQ</str:Dimension>
+                    <str:Dimension>CURRENCY</str:Dimension>
+                    <str:Dimension>CURRENCY_DENOM</str:Dimension>
+                    <str:Dimension>EXR_TYPE</str:Dimension>
+                </str:DimensionConstraint>
+            </str:Dataflow>
+        </str:Dataflows>
+        <str:DataStructures>
+            <str:DataStructure urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ECB:ECB_EXR_TS(1.0)" isExternalReference="false" agencyID="ECB" id="ECB_EXR_TS" version="1.0">
+                <com:Name xml:lang="en">Exchange Rates (TimeSeries attribute relationship example)</com:Name>
+                <str:DataStructureComponents>
+                    <str:DimensionList urn="urn:sdmx:org.sdmx.infomodel.datastructure.DimensionDescriptor=ECB:ECB_EXR_TS(1.0).DimensionDescriptor" id="DimensionDescriptor">
+                        <str:Dimension urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ECB:ECB_EXR_TS(1.0).FREQ" id="FREQ" position="1">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ECB:ECB_CONCEPTS(1.0).FREQ</str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_FREQ(1.0)</str:Enumeration>
+                            </str:LocalRepresentation>
+                        </str:Dimension>
+                        <str:Dimension urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ECB:ECB_EXR_TS(1.0).CURRENCY" id="CURRENCY" position="2">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ECB:ECB_CONCEPTS(1.0).CURRENCY</str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_CURRENCY(1.0)</str:Enumeration>
+                            </str:LocalRepresentation>
+                        </str:Dimension>
+                        <str:Dimension urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ECB:ECB_EXR_TS(1.0).CURRENCY_DENOM" id="CURRENCY_DENOM" position="3">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ECB:ECB_CONCEPTS(1.0).CURRENCY_DENOM</str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_CURRENCY(1.0)</str:Enumeration>
+                            </str:LocalRepresentation>
+                        </str:Dimension>
+                        <str:Dimension urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ECB:ECB_EXR_TS(1.0).EXR_TYPE" id="EXR_TYPE" position="4">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ECB:ECB_CONCEPTS(1.0).EXR_TYPE</str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_EXR_TYPE(1.0)</str:Enumeration>
+                            </str:LocalRepresentation>
+                        </str:Dimension>
+                        <str:Dimension urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ECB:ECB_EXR_TS(1.0).EXR_SUFFIX" id="EXR_SUFFIX" position="5">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ECB:ECB_CONCEPTS(1.0).EXR_SUFFIX</str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_EXR_SUFFIX(1.0)</str:Enumeration>
+                            </str:LocalRepresentation>
+                        </str:Dimension>
+                        <str:TimeDimension urn="urn:sdmx:org.sdmx.infomodel.datastructure.TimeDimension=ECB:ECB_EXR_TS(1.0).TIME_PERIOD" id="TIME_PERIOD">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ECB:ECB_CONCEPTS(1.0).TIME_PERIOD</str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:TextFormat textType="ObservationalTimePeriod" />
+                            </str:LocalRepresentation>
+                        </str:TimeDimension>
+                    </str:DimensionList>
+                    <str:AttributeList urn="urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=ECB:ECB_EXR_TS(1.0).AttributeDescriptor" id="AttributeDescriptor">
+                        <!-- Series level attribute: relates to all dimensions except the time dimension -->
+                        <str:Attribute urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ECB:ECB_EXR_TS(1.0).TITLE" id="TITLE" usage="optional">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ECB:ECB_CONCEPTS(1.0).TITLE</str:ConceptIdentity>
+                            <str:LocalRepresentation minOccurs="1" maxOccurs="1">
+                                <str:TextFormat textType="String" maxLength="200" />
+                            </str:LocalRepresentation>
+                            <str:AttributeRelationship>
+                                <str:TimeSeries />
+                            </str:AttributeRelationship>
+                        </str:Attribute>
+                        <!-- Series level attribute: relates to all dimensions except the time dimension -->
+                        <str:Attribute urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ECB:ECB_EXR_TS(1.0).UNIT_MULT" id="UNIT_MULT" usage="mandatory">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ECB:ECB_CONCEPTS(1.0).UNIT_MULT</str:ConceptIdentity>
+                            <str:LocalRepresentation minOccurs="1" maxOccurs="1">
+                                <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_UNIT_MULT(1.0)</str:Enumeration>
+                            </str:LocalRepresentation>
+                            <str:AttributeRelationship>
+                                <str:TimeSeries />
+                            </str:AttributeRelationship>
+                        </str:Attribute>
+                        <!-- Explicit list of dimensions including EXR_SUFFIX: not included in dataflow EXR_NO_SUFFIX -->
+                        <str:Attribute urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ECB:ECB_EXR_TS(1.0).COLLECTION" id="COLLECTION" usage="optional">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ECB:ECB_CONCEPTS(1.0).COLLECTION</str:ConceptIdentity>
+                            <str:LocalRepresentation minOccurs="1" maxOccurs="1">
+                                <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_COLLECTION(1.0)</str:Enumeration>
+                            </str:LocalRepresentation>
+                            <str:AttributeRelationship>
+                                <str:Dimension>FREQ</str:Dimension>
+                                <str:Dimension>CURRENCY</str:Dimension>
+                                <str:Dimension>CURRENCY_DENOM</str:Dimension>
+                                <str:Dimension>EXR_TYPE</str:Dimension>
+                                <str:Dimension>EXR_SUFFIX</str:Dimension>
+                            </str:AttributeRelationship>
+                        </str:Attribute>
+                        <!-- Observation level attribute -->
+                        <str:Attribute urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ECB:ECB_EXR_TS(1.0).OBS_STATUS" id="OBS_STATUS" usage="mandatory">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ECB:ECB_CONCEPTS(1.0).OBS_STATUS</str:ConceptIdentity>
+                            <str:LocalRepresentation minOccurs="1" maxOccurs="1">
+                                <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_OBS_STATUS(1.0)</str:Enumeration>
+                            </str:LocalRepresentation>
+                            <str:AttributeRelationship>
+                                <str:Observation />
+                            </str:AttributeRelationship>
+                        </str:Attribute>
+                    </str:AttributeList>
+                    <str:MeasureList urn="urn:sdmx:org.sdmx.infomodel.datastructure.MeasureDescriptor=ECB:ECB_EXR_TS(1.0).MeasureDescriptor" id="MeasureDescriptor">
+                        <str:Measure urn="urn:sdmx:org.sdmx.infomodel.datastructure.Measure=ECB:ECB_EXR_TS(1.0).OBS_VALUE" id="OBS_VALUE" usage="mandatory">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ECB:ECB_CONCEPTS(1.0).OBS_VALUE</str:ConceptIdentity>
+                        </str:Measure>
+                    </str:MeasureList>
+                </str:DataStructureComponents>
+            </str:DataStructure>
+        </str:DataStructures>
+    </mes:Structures>
+</mes:Structure>

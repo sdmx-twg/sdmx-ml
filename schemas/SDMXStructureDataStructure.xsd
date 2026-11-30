@@ -211,6 +211,11 @@
 					<xs:documentation>This is used as a convenience to reference all of the dimension defined by the referenced group. The attribute will also be attached to this group.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
+			<xs:element name="TimeSeries" type="common:EmptyType">
+				<xs:annotation>
+					<xs:documentation>This is used to specify that the value of the attribute depends on the time series, i.e. on all of the dimensions except the time dimension. An attribute with this relationship will always be treated as a series level attribute. Where a dataflow uses only a subset of the dimensions of the data structure definition, the attribute relates to all of the dimensions used by the dataflow except the time dimension, and is therefore always relevant for the dataflow. This relationship must not be used if the data structure definition does not define a time dimension.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
 			<xs:element name="Observation" type="common:EmptyType">
 				<xs:annotation>
 					<xs:documentation>This is used to specify that the value of the attribute is dependent upon the observed value. An attribute with this relationship will always be treated as an observation level attribute.</xs:documentation>
