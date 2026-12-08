@@ -13,12 +13,12 @@
 
 	<xs:annotation>
 		<xs:appinfo>SDMX Custom Structure Definition Module</xs:appinfo>
-		<xs:documentation>The custom structure definition module defines the structure of custom structure definition (CSD) constructs. A custom structure definition allows an agency to define the schema of a new maintainable structure type which does not exist in the SDMX Information Model. Instances conforming to a custom structure definition are validated against a dynamically generated schema derived from the definition.</xs:documentation>
+		<xs:documentation>The custom structure definition module defines the structure of custom structure definition (CSD) constructs. A custom structure definition allows an agency to define the schema of a new maintainable structure type which does not exist in the SDMX Information Model. Instances conforming to a custom structure definition are validated against a dynamically generated schema derived from the definition. A custom structure definition may be abstract, in which case it has no instances of its own and exists to be extended by other custom structure definitions.</xs:documentation>
 	</xs:annotation>
 
 	<xs:complexType abstract="true" name="CustomStructureDefinitionBaseType">
 		<xs:annotation>
-			<xs:documentation>CustomStructureDefinitionBaseType is an abstract base type that forms the basis for the CustomStructureDefinitionType. It extends the maintainable type to add the definition of the instance content model: a collection of properties, the mutually exclusive constraints over those properties, and a collection of locally defined custom types. A custom structure definition is itself a complex type and so declares its own properties directly. When the base attribute is ItemScheme, the definition must declare a property identified 'items' whose representation is a CustomTypeReference to a Nameable custom type; that property plays the item role and may occur zero or more times.</xs:documentation>
+			<xs:documentation>CustomStructureDefinitionBaseType is an abstract base type that forms the basis for the CustomStructureDefinitionType. It extends the maintainable type to add the definition of the instance content model: a collection of properties, the mutually exclusive constraints over those properties, and a collection of locally defined custom types. A custom structure definition is itself a complex type and so declares its own properties directly. When the base is ItemScheme, the definition must declare a property identified 'items' whose representation is a CustomTypeReference to a Nameable custom type; that property plays the item role and may occur zero or more times. A custom structure definition may extend an abstract custom structure definition, in which case it inherits the properties, mutually exclusive sets and custom types of that definition, and the content it declares itself is added to what it inherits.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="common:MaintainableType">
@@ -37,18 +37,23 @@
 					</xs:choice>
 					<xs:element name="CustomType" type="LocalCustomTypeType" minOccurs="0" maxOccurs="unbounded">
 						<xs:annotation>
-							<xs:documentation>CustomType defines a reusable complex type which is local to this custom structure definition, and which may be used as the representation of properties via a CustomTypeReference.</xs:documentation>
+							<xs:documentation>CustomType defines a reusable complex type which is local to this custom structure definition, and which may be used as the representation of properties via a CustomTypeReference. It is also available to every custom structure definition which extends this one.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 				</xs:sequence>
 				<xs:attribute name="sdmxClassName" type="common:ClassNameType" use="required">
 					<xs:annotation>
-						<xs:documentation>The sdmxClassName attribute holds the class name used in the URN of instances of this custom structure definition (e.g. PivotTable). It is decoupled from the identifier of the definition; the maintenance agency is responsible for ensuring that the same class name is not used by two different custom structure definitions which it maintains.</xs:documentation>
+						<xs:documentation>The sdmxClassName attribute holds the class name used in the URN of instances of this custom structure definition (e.g. PivotTable). It is decoupled from the identifier of the definition; the maintenance agency is responsible for ensuring that the same class name is not used by two different custom structure definitions which it maintains. An abstract definition has a class name even though it has no instances: the class identifies the definition and every definition which extends it, so that a system can address them collectively (e.g. to retrieve the instances of all definitions which extend it, or as the target class of a reference). The URN of an instance always carries the class name of the non-abstract definition to which the instance conforms, never that of a definition which it extends.</xs:documentation>
 					</xs:annotation>
 				</xs:attribute>
 				<xs:attribute name="base" type="CustomStructureBaseType" use="optional" default="Maintainable">
 					<xs:annotation>
-						<xs:documentation>The base attribute indicates the SDMX base type which instances of this custom structure definition extend. Instances are always maintainable artefacts (agency, id, version, and name as a minimum). If the base is ItemScheme, the definition must declare an 'items' property whose representation is a CustomTypeReference to a Nameable custom type.</xs:documentation>
+						<xs:documentation>The base attribute indicates what this custom structure definition extends. It is either an SDMX base type (Maintainable, the default, or ItemScheme), or a reference, by URN, to an abstract custom structure definition. Instances are always maintainable artefacts (agency, id, version, and name as a minimum). Where the base is a reference, only an abstract definition (isAbstract="true") may be referenced; the extending definition may itself be abstract, so that chains of any depth may be built, but the chain must be acyclic and ends at a definition whose base is Maintainable or ItemScheme. That SDMX base type is the base type of every definition in the chain, and determines the URN package of their instances (custom or customscheme). The extending definition inherits every property, mutually exclusive set and custom type of the definition it extends, and of those which that definition in turn extends. Extension is additive only: the extending definition must not declare a property or a custom type with an identifier which it inherits, and must not name an inherited property as a member of a mutually exclusive set. Its own properties and custom types may use inherited custom types (CustomTypeReference, extendsType), and its indirect reference properties may name an inherited property as their context. The reference is to an explicit version; late binding (e.g. 1.0+.0) is not permitted. The content of the extended definition is part of the content model of this one, so the class which this definition describes, and the instance schema generated from it, must not change without a change to the version of this definition. To take up a new version of the definition it extends, a definition is itself given a new version. If the SDMX base type is ItemScheme, the definition must have an 'items' property whose representation is a CustomTypeReference to a Nameable custom type; the property may be inherited from an extended definition, and an abstract definition may leave it to be declared by the definitions which extend it.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="isAbstract" type="xs:boolean" use="optional" default="false">
+					<xs:annotation>
+						<xs:documentation>The isAbstract attribute, if true, indicates that the custom structure definition is abstract. An abstract definition can not have instances: no instance may reference it as its CustomStructureDefinition, and no instance schema is generated for it. It exists to be extended by other definitions, which reference it as their base and inherit its content. An abstract definition is in every other respect a normal custom structure definition; in particular it has an sdmxClassName and a base.</xs:documentation>
 					</xs:annotation>
 				</xs:attribute>
 			</xs:extension>
@@ -89,7 +94,14 @@
 
 	<xs:simpleType name="CustomStructureBaseType">
 		<xs:annotation>
-			<xs:documentation>CustomStructureBaseType provides an enumeration of the SDMX base types available to a custom structure definition.</xs:documentation>
+			<xs:documentation>CustomStructureBaseType is the base of a custom structure definition: either one of the SDMX base types (see CustomStructureSDMXBaseType), or a reference to the abstract custom structure definition which the definition extends. The reference is the URN of an explicit version of that definition; late binding is not permitted.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="CustomStructureSDMXBaseType common:CustomStructureDefinitionUrnType"/>
+	</xs:simpleType>
+
+	<xs:simpleType name="CustomStructureSDMXBaseType">
+		<xs:annotation>
+			<xs:documentation>CustomStructureSDMXBaseType provides an enumeration of the SDMX base types available to a custom structure definition.</xs:documentation>
 		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Maintainable">
@@ -140,7 +152,7 @@
 		</xs:sequence>
 		<xs:attribute name="id" type="common:NCNameIDType" use="required">
 			<xs:annotation>
-				<xs:documentation>The id attribute holds the identifier of the property. Because property identifiers are used to create XML elements in the dynamically generated instance schemas, they must be compliant with the NCName type in XML Schema. Property identifiers must be unique within their containing custom structure definition or custom type. The identifiers 'id', 'name' and 'description' (the base attributes supplied implicitly by the extension base), 'items' (the items property of item scheme based custom structures) and 'CustomStructureDefinition' (the mandatory reference of every instance to its defining custom structure definition) are reserved.</xs:documentation>
+				<xs:documentation>The id attribute holds the identifier of the property. Because property identifiers are used to create XML elements in the dynamically generated instance schemas, they must be compliant with the NCName type in XML Schema. Property identifiers must be unique within their containing custom structure definition or custom type, including the properties which a custom structure definition inherits from a definition it extends. The identifiers 'id', 'name' and 'description' (the base attributes supplied implicitly by the extension base), 'items' (the items property of item scheme based custom structures) and 'CustomStructureDefinition' (the mandatory reference of every instance to its defining custom structure definition) are reserved.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 		<xs:attribute name="minOccurs" type="xs:nonNegativeInteger" use="optional" default="1">
@@ -157,7 +169,7 @@
 
 	<xs:complexType name="MutuallyExclusiveType">
 		<xs:annotation>
-			<xs:documentation>MutuallyExclusiveType declares a set of two or more mutually exclusive properties by referencing, by identifier, properties declared in the same containing custom structure definition or custom type. Each property may be named at most once in a set. At most one member of the set may appear in an instance. In the dynamically generated instance schema the members are rendered as a native xs:choice so that schema validation enforces the constraint.</xs:documentation>
+			<xs:documentation>MutuallyExclusiveType declares a set of two or more mutually exclusive properties by referencing, by identifier, properties declared in the same containing custom structure definition or custom type. Properties which a custom structure definition inherits from a definition it extends can not be members, as that would restrict the inherited content model. Each property may be named at most once in a set. At most one member of the set may appear in an instance. In the dynamically generated instance schema the members are rendered as a native xs:choice so that schema validation enforces the constraint.</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
 			<xs:element name="Member" minOccurs="2" maxOccurs="unbounded">
@@ -187,7 +199,7 @@
 				<xs:complexType>
 					<xs:attribute name="class" type="common:ReferenceTargetClassType" use="required">
 						<xs:annotation>
-							<xs:documentation>The class attribute restricts the property to reference artefacts of this class. The class is either a class of the SDMX Information Model (e.g. Dataflow), or the class of instances of a custom structure definition qualified by the URN package of the instances (e.g. custom.imf.PivotTable, or customscheme.oecd.Glossary for a custom structure definition which extends ItemScheme). The qualified class identifies the custom structure definition by its maintenance agency and class name, independently of its version, and may be this definition or one maintained by any agency.</xs:documentation>
+							<xs:documentation>The class attribute restricts the property to reference artefacts of this class. The class is either a class of the SDMX Information Model (e.g. Dataflow), or the class of instances of a custom structure definition qualified by the URN package of the instances (e.g. custom.imf.PivotTable, or customscheme.oecd.Glossary for a custom structure definition which extends ItemScheme). The qualified class identifies the custom structure definition by its maintenance agency and class name, independently of its version, and may be this definition or one maintained by any agency. If the class is that of an abstract custom structure definition, the property may reference an instance of any definition which extends it, directly or transitively.</xs:documentation>
 						</xs:annotation>
 					</xs:attribute>
 				</xs:complexType>
@@ -201,23 +213,23 @@
 		</xs:annotation>
 		<xs:attribute name="targetClass" type="common:ReferenceTargetClassType" use="required">
 			<xs:annotation>
-				<xs:documentation>The targetClass attribute indicates the class of the object identified by the property value. The class is either a class of the SDMX Information Model (e.g. Dimension, Code), or the class of an object within instances of a custom structure definition qualified by the URN package of the instances (e.g. custom.imf.PivotTableRow, customscheme.oecd.GlossaryTerm). A qualified class may be that of the instances themselves or of an identifiable custom type within them; which of the two is determined by the custom structure definition which declares the class.</xs:documentation>
+				<xs:documentation>The targetClass attribute indicates the class of the object identified by the property value. The class is either a class of the SDMX Information Model (e.g. Dimension, Code), or the class of an object within instances of a custom structure definition qualified by the URN package of the instances (e.g. custom.imf.PivotTableRow, customscheme.oecd.GlossaryTerm). A qualified class may be that of the instances themselves or of an identifiable custom type within them; which of the two is determined by the custom structure definition which declares the class. If the class is that of a custom type declared in an abstract custom structure definition (e.g. custom.imf.Axis), the object may be of that type within an instance of any definition which inherits it.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 		<xs:attribute name="context" type="common:NCNameIDType" use="required">
 			<xs:annotation>
-				<xs:documentation>The context attribute holds the identifier of the reference property which establishes the resolution context. This may be a sibling property, or, from within a custom type, a property defined at the root level of the custom structure definition.</xs:documentation>
+				<xs:documentation>The context attribute holds the identifier of the reference property which establishes the resolution context. This may be a sibling property, or, from within a custom type, a property defined at the root level of the custom structure definition, in either case including a property inherited from an extended definition.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 	</xs:complexType>
 
 	<xs:complexType name="CustomTypeReferenceType">
 		<xs:annotation>
-			<xs:documentation>CustomTypeReferenceType describes the representation of a property whose value is a complex structure conforming to a custom type defined in the same custom structure definition.</xs:documentation>
+			<xs:documentation>CustomTypeReferenceType describes the representation of a property whose value is a complex structure conforming to a custom type defined in the same custom structure definition, or in a definition which it extends.</xs:documentation>
 		</xs:annotation>
 		<xs:attribute name="type" type="common:NCNameIDType" use="required">
 			<xs:annotation>
-				<xs:documentation>The type attribute references a custom type defined in this custom structure definition by its identifier.</xs:documentation>
+				<xs:documentation>The type attribute references, by its identifier, a custom type defined in this custom structure definition or inherited from a definition which it extends.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 	</xs:complexType>
@@ -256,7 +268,7 @@
 		</xs:sequence>
 		<xs:attribute name="id" type="common:NCNameIDType" use="required">
 			<xs:annotation>
-				<xs:documentation>The id attribute holds the identifier of the custom type, which must be unique within the custom structure definition.</xs:documentation>
+				<xs:documentation>The id attribute holds the identifier of the custom type, which must be unique within the custom structure definition, including the custom types which the definition inherits from a definition it extends.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 		<xs:attribute name="extends" type="ExtensibleBaseType" use="optional">
@@ -266,12 +278,12 @@
 		</xs:attribute>
 		<xs:attribute name="extendsType" type="common:NCNameIDType" use="optional">
 			<xs:annotation>
-				<xs:documentation>The extendsType attribute references, by identifier, another custom type defined in the same custom structure definition which this custom type extends. It must not be used together with the extends attribute.</xs:documentation>
+				<xs:documentation>The extendsType attribute references, by identifier, another custom type which this custom type extends, defined in the same custom structure definition or inherited from a definition which it extends. It must not be used together with the extends attribute.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 		<xs:attribute name="sdmxClassName" type="common:ClassNameType" use="optional">
 			<xs:annotation>
-				<xs:documentation>The sdmxClassName attribute holds the class name used for the automatic generation of URNs of objects of this type within an instance (e.g. PivotTableRow). It is required when the custom type extends, directly or transitively, Identifiable or Nameable, and must not be used for purely annotatable types. Each type in an extension chain must declare its own, unique class name so that generated URNs remain unique.</xs:documentation>
+				<xs:documentation>The sdmxClassName attribute holds the class name used for the automatic generation of URNs of objects of this type within an instance (e.g. PivotTableRow). It is required when the custom type extends, directly or transitively, Identifiable or Nameable, and must not be used for purely annotatable types. Each type in an extension chain must declare its own, unique class name so that generated URNs remain unique. For a custom type declared in a non-abstract custom structure definition, the class name is used in generated URNs as it stands (e.g. custom.imf.PivotTableRow). A custom type declared in an abstract custom structure definition is inherited by every definition which extends that definition, so its class name alone would not make the generated URNs unique: within instances of a non-abstract definition, the class of objects of an inherited custom type is the class name of that non-abstract definition followed by the class name of the custom type, in the URN package of that definition (e.g. a custom type with the class name Axis, inherited by a definition with the class name Chart maintained by IMF, gives custom.imf.ChartAxis). The maintenance agency of the non-abstract definition is responsible for ensuring that a class name derived in this way is not otherwise used by a definition which it maintains. The class name of the custom type qualified by the package of the abstract definition which declares it (e.g. custom.imf.Axis) is never the class of a URN; like the class name of the abstract definition, it identifies the objects of that type collectively, across the instances of every definition which inherits the type.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 	</xs:complexType>
@@ -301,7 +313,7 @@
 
 	<xs:complexType name="CustomStructuresType">
 		<xs:annotation>
-			<xs:documentation>CustomStructuresType describes the structure of the container for instances of custom structure definitions. Each instance is an element in the namespace given by the URN of the custom structure definition to which it conforms, with the element name being the class name of the definition (e.g. an element PivotTable in the namespace urn:sdmx:org.sdmx.infomodel.csd.CustomStructureDefinition=IMF:PIVOT_TABLE(1.0.0)). Each instance also carries a mandatory CustomStructureDefinition element which references, by URN, the custom structure definition to which it conforms; the dynamically generated schema fixes this value to the URN of the definition, guaranteeing it agrees with the namespace. Because the namespace and reference include the version of the definition, instances conforming to different versions of the same definition may coexist in one message. The content is processed laxly: a validator equipped with the dynamically generated schemas of the custom structure definitions it knows (see the schema generation rules) validates the instances in full, while a validator with only the standard SDMX schema set checks well-formedness only.</xs:documentation>
+			<xs:documentation>CustomStructuresType describes the structure of the container for instances of custom structure definitions. Each instance is an element in the namespace given by the URN of the custom structure definition to which it conforms, with the element name being the class name of the definition (e.g. an element PivotTable in the namespace urn:sdmx:org.sdmx.infomodel.csd.CustomStructureDefinition=IMF:PIVOT_TABLE(1.0.0)). Each instance also carries a mandatory CustomStructureDefinition element which references, by URN, the custom structure definition to which it conforms; the dynamically generated schema fixes this value to the URN of the definition, guaranteeing it agrees with the namespace. The definition is never an abstract one: an instance of a definition which extends an abstract definition is in the namespace of, and references, the extending definition. Because the namespace and reference include the version of the definition, instances conforming to different versions of the same definition may coexist in one message. The content is processed laxly: a validator equipped with the dynamically generated schemas of the custom structure definitions it knows (see the schema generation rules) validates the instances in full, while a validator with only the standard SDMX schema set checks well-formedness only.</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
 			<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>

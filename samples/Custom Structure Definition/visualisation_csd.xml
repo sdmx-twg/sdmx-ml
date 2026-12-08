@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mes:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+				xmlns:xml="http://www.w3.org/XML/1998/namespace"
+				xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/message"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/structure"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/common"
+				xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/message ../../schemas/SDMXMessage.xsd">
+	<mes:Header>
+		<mes:ID>IREF500007</mes:ID>
+		<mes:Test>false</mes:Test>
+		<mes:Prepared>2026-12-08T10:00:00Z</mes:Prepared>
+		<mes:Sender id="IMF"/>
+		<mes:Receiver id="not_supplied"/>
+	</mes:Header>
+	<mes:Structures>
+		<str:CustomStructureDefinitions>
+			<str:CustomStructureDefinition urn="urn:sdmx:org.sdmx.infomodel.csd.CustomStructureDefinition=IMF:VISUALISATION(1.0.0)"
+					agencyID="IMF" id="VISUALISATION" version="1.0.0" sdmxClassName="Visualisation" base="Maintainable" isAbstract="true">
+				<com:Name xml:lang="en">Visualisation</com:Name>
+				<com:Description xml:lang="en">An abstract custom structure definition holding what every visualisation of a dataflow has in common. Being abstract it has no instances and no instance schema is generated for it; it exists to be extended by other definitions, which reference it as their base (see chart_csd.xml). It still declares a class name: custom.imf.Visualisation identifies this definition and every definition which extends it, so that a system can address them collectively, for example to retrieve all visualisations maintained by an agency whatever their concrete class.</com:Description>
+				<str:Property id="dataflow" maxOccurs="1">
+					<com:Description xml:lang="en">The dataflow whose data is visualised. Inherited by every definition which extends this one.</com:Description>
+					<str:Reference>
+						<str:Target class="Dataflow"/>
+					</str:Reference>
+				</str:Property>
+				<str:Property id="axes" minOccurs="0" maxOccurs="unbounded">
+					<com:Description xml:lang="en">The axes of the visualisation.</com:Description>
+					<str:CustomTypeReference type="AxisType"/>
+				</str:Property>
+				<str:CustomType id="AxisType" extends="Identifiable" sdmxClassName="Axis">
+					<com:Name xml:lang="en">Axis</com:Name>
+					<com:Description xml:lang="en">An axis of a visualisation, bound to a dimension of the dataflow. Custom types of an abstract definition are inherited along with its properties, and may be used and extended by the definitions which extend it. The class name Axis is not used in a URN as it stands: within instances of a definition which inherits this type it is prefixed with the class name of that definition, so an axis of a Chart has the URN class custom.imf.ChartAxis. The class custom.imf.Axis identifies the axes of every kind of visualisation collectively.</com:Description>
+					<str:Property id="dimension" maxOccurs="1">
+						<str:IndirectReference targetClass="Dimension" context="dataflow"/>
+					</str:Property>
+				</str:CustomType>
+			</str:CustomStructureDefinition>
+		</str:CustomStructureDefinitions>
+	</mes:Structures>
+</mes:Structure>

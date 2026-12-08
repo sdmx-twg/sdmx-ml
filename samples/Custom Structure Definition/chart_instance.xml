@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- An instance of the IMF CHART(1.0.0) custom structure definition, maintained by OECD. CHART extends the abstract IMF VISUALISATION(1.0.0) definition: the instance is in the namespace of, and references, CHART, and reports the inherited properties (dataflow, axes) ahead of those CHART declares. The axis is of a custom type inherited from the abstract definition, so its URN class is ChartAxis: the class name of CHART followed by the class name of the type (Axis). The series is of a custom type declared by CHART, so its URN class is the declared one, ChartSeries. Validate against csd_validation.xsd for full validation; validation against SDMXMessage.xsd alone checks the custom content for well-formedness only (lax wildcard). -->
+<mes:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+				xmlns:xml="http://www.w3.org/XML/1998/namespace"
+				xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/message"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/structure"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/common"
+				xmlns:ch="urn:sdmx:org.sdmx.infomodel.csd.CustomStructureDefinition=IMF:CHART(1.0.0)"
+				xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/message ../../schemas/SDMXMessage.xsd urn:sdmx:org.sdmx.infomodel.csd.CustomStructureDefinition=IMF:CHART(1.0.0) chart_1.0.0.xsd">
+	<mes:Header>
+		<mes:ID>IREF500009</mes:ID>
+		<mes:Test>false</mes:Test>
+		<mes:Prepared>2026-12-08T10:00:00Z</mes:Prepared>
+		<mes:Sender id="OECD"/>
+		<mes:Receiver id="not_supplied"/>
+	</mes:Header>
+	<mes:Structures>
+		<str:CustomStructures>
+			<ch:Chart urn="urn:sdmx:org.sdmx.infomodel.custom.imf.Chart=OECD:POP_BY_AGE(1.0.0)"
+					agencyID="OECD" id="POP_BY_AGE" version="1.0.0">
+				<com:Name xml:lang="en">Population by Age</com:Name>
+				<com:Description xml:lang="en">Bar chart of the OECD population dataflow: age on the horizontal axis, one series per sex.</com:Description>
+				<ch:CustomStructureDefinition>urn:sdmx:org.sdmx.infomodel.csd.CustomStructureDefinition=IMF:CHART(1.0.0)</ch:CustomStructureDefinition>
+				<ch:dataflow>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:POP(2.6.0)</ch:dataflow>
+				<ch:axes id="X" urn="urn:sdmx:org.sdmx.infomodel.custom.imf.ChartAxis=OECD:POP_BY_AGE(1.0.0).X">
+					<ch:dimension>AGE</ch:dimension>
+				</ch:axes>
+				<ch:chartType>bar</ch:chartType>
+				<ch:measure>OBS_VALUE</ch:measure>
+				<ch:series id="SEX_SERIES" urn="urn:sdmx:org.sdmx.infomodel.custom.imf.ChartSeries=OECD:POP_BY_AGE(1.0.0).SEX_SERIES">
+					<ch:dimension>SEX</ch:dimension>
+					<ch:palette>categorical</ch:palette>
+				</ch:series>
+			</ch:Chart>
+		</str:CustomStructures>
+	</mes:Structures>
+</mes:Structure>

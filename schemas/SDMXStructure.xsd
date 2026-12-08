@@ -581,20 +581,12 @@
 		<xs:sequence>
 			<xs:element name="CustomStructureDefinition" type="CustomStructureDefinitionType" maxOccurs="unbounded">
 				<xs:annotation>
-					<xs:documentation>CustomStructureDefinition provides the details of a custom structure definition, which defines the schema (properties, mutually exclusive sets of properties, and custom types) to which instances of the custom structure must conform.</xs:documentation>
+					<xs:documentation>CustomStructureDefinition provides the details of a custom structure definition, which defines the schema (properties, mutually exclusive sets of properties, and custom types) to which instances of the custom structure must conform. The identifiers of the custom types are unique within the definition. That a CustomTypeReference or an extendsType attribute names an existing custom type is not enforced here, because the custom type may be inherited from another custom structure definition which this one extends; it is validated by the system.</xs:documentation>
 				</xs:annotation>
 				<xs:key name="CustomStructureDefinition_CustomTypeKey">
 					<xs:selector xpath="structure:CustomType"/>
 					<xs:field xpath="@id"/>
 				</xs:key>
-				<xs:keyref name="CustomStructureDefinition_CustomTypeReference" refer="CustomStructureDefinition_CustomTypeKey">
-					<xs:selector xpath=".//structure:CustomTypeReference"/>
-					<xs:field xpath="@type"/>
-				</xs:keyref>
-				<xs:keyref name="CustomStructureDefinition_ExtendsType" refer="CustomStructureDefinition_CustomTypeKey">
-					<xs:selector xpath="structure:CustomType"/>
-					<xs:field xpath="@extendsType"/>
-				</xs:keyref>
 				<xs:unique name="CustomStructureDefinition_UniqueProperty">
 					<xs:selector xpath="structure:Property"/>
 					<xs:field xpath="@id"/>

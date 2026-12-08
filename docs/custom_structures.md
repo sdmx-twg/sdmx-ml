@@ -69,9 +69,12 @@ Annotations are trimmed from the fragments to keep them readable.
 
 ## 1. What the generated schema validates
 
-Generate **one schema per CSD version**, and have it validate **one instance
-element** — a single member of the message's `str:CustomStructures` container —
-not a whole message. Combining the instance schemas into a schema set that
+Generate **one schema per version of each non-abstract CSD**, and have it
+validate **one instance element** — a single member of the message's `str:CustomStructures` container —
+not a whole message. A CSD which sets `isAbstract="true"` has no instances, so
+no schema is generated for it; its content reaches a schema only through the
+definitions which extend it (see *Abstract definitions and extension* in section
+2). Combining the instance schemas into a schema set that
 validates a message is a separate step, covered in the last section.
 
 ```xml
@@ -216,7 +219,9 @@ sequence:
    `CustomStructureDefinition` is reserved by `PropertyType` for this purpose,
    so it can never clash with a declared property.
 2. the reserved `items` element, when `base="ItemScheme"` (see below).
-3. one element per declared `Property`, in declaration order, following the
+3. one element per inherited `Property`, when the `base` of the definition is
+   another definition (see below).
+4. one element per declared `Property`, in declaration order, following the
    rules in section 5.
 
 **The concrete type** restricts the abstract type. A restriction must restate the
@@ -256,6 +261,153 @@ Apart from those two additions the type is generated exactly as a `Maintainable`
 one: `items` is still an ordinary property as far as the rules in section 5 are
 concerned, and `subjectArea` shows that an item scheme based definition may
 declare properties alongside its items.
+
+### Abstract definitions and extension
+
+A CSD may set `isAbstract="true"`. An abstract definition cannot have instances;
+it exists to be extended by other definitions, which reference it by URN in
+their `base` attribute, in place of `Maintainable` or `ItemScheme`, and inherit
+its properties, mutually exclusive sets and custom types. The pair in the
+samples is `visualisation_csd.xml`, which is abstract, and `chart_csd.xml`,
+which extends it:
+
+```xml
+<str:CustomStructureDefinition agencyID="IMF" id="VISUALISATION" version="1.0.0"
+        sdmxClassName="Visualisation" base="Maintainable" isAbstract="true">
+    <str:Property id="dataflow" maxOccurs="1"> … </str:Property>
+    <str:Property id="axes" minOccurs="0" maxOccurs="unbounded">
+        <str:CustomTypeReference type="AxisType"/>
+    </str:Property>
+    <str:CustomType id="AxisType" extends="Identifiable" sdmxClassName="Axis"> … </str:CustomType>
+</str:CustomStructureDefinition>
+
+<str:CustomStructureDefinition agencyID="IMF" id="CHART" version="1.0.0" sdmxClassName="Chart"
+        base="urn:sdmx:org.sdmx.infomodel.csd.CustomStructureDefinition=IMF:VISUALISATION(1.0.0)">
+    <str:Property id="chartType" maxOccurs="1"> … </str:Property>
+    <str:Property id="measure" maxOccurs="1">
+        <str:IndirectReference targetClass="Measure" context="dataflow"/>
+    </str:Property>
+    <str:Property id="series" minOccurs="0" maxOccurs="unbounded">
+        <str:CustomTypeReference type="SeriesType"/>
+    </str:Property>
+    <str:CustomType id="SeriesType" extendsType="AxisType" sdmxClassName="ChartSeries"> … </str:CustomType>
+</str:CustomStructureDefinition>
+```
+
+The rules the definitions themselves must follow are:
+
+- **Only an abstract definition may be a base**, and a definition has one base.
+  The extending definition may itself be abstract, so chains can be of any
+  depth, but they must be acyclic. A non-abstract definition is therefore always
+  a leaf, and the class in an instance URN identifies exactly one definition.
+- **Every chain ends at an SDMX base type.** Following the `base` references
+  upwards always arrives at a definition whose `base` is `Maintainable` or
+  `ItemScheme`, and that is the SDMX base type of every definition in the chain.
+  Wherever these rules say "when `base="ItemScheme"`" they mean that resolved
+  type, and it is what selects `custom` or `customscheme` as the root package
+  token of the instance URN. When it is `ItemScheme`, an abstract definition may
+  leave the `items` property for the extending definitions to declare — which
+  lets each of them give its items a different type — but every non-abstract
+  definition must end up with one, declared or inherited.
+- **An abstract definition still has an `sdmxClassName`.** No instance URN
+  carries it, but it identifies the definition together with everything that
+  extends it, so a system can work at the abstract level — retrieve every
+  `custom.imf.Visualisation` maintained by an agency, say, and get back charts
+  and any other kind of visualisation. It is also a valid reference target (see
+  section 5b).
+- **An inherited identifiable custom type takes a class per extending
+  definition.** `AxisType` is declared once, in the abstract definition, with
+  the class name `Axis`, but it is inherited by every definition extending
+  `VISUALISATION`. If its objects all took the URN class `custom.imf.Axis`, an
+  axis `X` of a chart `OECD:POP(1.0.0)` and an axis `X` of a map
+  `OECD:POP(1.0.0)` — two different instances, of two different classes — would
+  generate the same URN. So within instances of a non-abstract definition, the
+  class of an inherited custom type is **the class name of that definition
+  followed by the class name of the type**, in that definition's own package:
+  `custom.imf.ChartAxis` for the axes of a chart, `custom.imf.MapAxis` for those
+  of a map. Nothing is declared for this; the name is derived, so every system
+  arrives at the same URN. The agency of the extending definition is responsible
+  for the derived name not clashing with another class it maintains. A custom
+  type which the extending definition declares itself keeps its declared class
+  name — `SeriesType` is `custom.imf.ChartSeries` — and `custom.imf.Axis`, like
+  `custom.imf.Visualisation`, appears in no URN but names the axes of every kind
+  of visualisation collectively, for example as the `targetClass` of an indirect
+  reference.
+- **Extension is additive only**, as it is for custom types. An extending
+  definition must not declare a property or custom type whose identifier it
+  inherits, and its `MutuallyExclusive` sets may only name properties which it
+  declares itself. It may use what it inherits: `SeriesType` extends the
+  inherited `AxisType`, and `measure` takes the inherited `dataflow` property as
+  the context of its indirect reference.
+- **The reference is to an explicit version.** `base` is typed so that it
+  accepts the URN of one version of the abstract definition (`1.0.0`) and not a
+  wildcarded, late bound one (`1.0+.0`). Late binding exists so that metadata
+  can evolve — a new code in a codelist — without touching what references it,
+  but an abstract definition is not that kind of content: it is part of the
+  class which the extending definition describes. That class must not change
+  unless the version of the extending definition changes, so taking up a new
+  version of a base always means issuing a new version of every definition
+  which extends it.
+
+To generate the schema of an extending definition, **flatten the chain**:
+resolve each `base` reference in turn, start from the definition at the top of
+the chain, work down to the definition being generated, and treat the
+properties, mutually exclusive sets and custom types collected along the way as
+if that definition had declared them all itself. Inherited properties come
+first, in the order of the chain and in declaration order within each
+definition; the definition's own properties follow. Everything else — the target
+namespace, the global element, the URN pattern and the fixed
+`CustomStructureDefinition` value — is taken from the definition being
+generated, never from one it extends:
+
+```xml
+<xs:simpleType name="ChartUrnType">
+    <xs:restriction base="common:CustomInstanceUrnType">
+        <xs:pattern value=".+\.custom\.imf\.Chart=.+"/>
+    </xs:restriction>
+</xs:simpleType>
+
+<xs:complexType abstract="true" name="ChartBaseType">
+    <xs:complexContent>
+        <xs:extension base="common:MaintainableType">
+            <xs:sequence>
+                <xs:element name="CustomStructureDefinition" type="common:CustomStructureDefinitionReferenceType"
+                        fixed="urn:sdmx:org.sdmx.infomodel.csd.CustomStructureDefinition=IMF:CHART(1.0.0)"/>
+                <xs:element name="dataflow" type="common:DataflowReferenceType"/>                      <!-- inherited -->
+                <xs:element name="axes" type="AxisTypeType" minOccurs="0" maxOccurs="unbounded"/>      <!-- inherited -->
+                <xs:element name="chartType"> … </xs:element>
+                <xs:element name="measure" type="common:IDType"/>
+                <xs:element name="series" type="SeriesTypeType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:extension>
+    </xs:complexContent>
+</xs:complexType>
+```
+
+The inherited custom types are generated into the same schema by the rules of
+sections 3 and 4, so `chart_1.0.0.xsd` declares `AxisTypeBaseType` and
+`AxisTypeType` alongside `SeriesTypeType`, and is complete without
+any schema for `VISUALISATION`. The generated root type deliberately does not
+derive from a type generated for the abstract definition: that type would live
+in the abstract definition's namespace, so an instance would have to mix the
+namespaces of every definition in its chain, and each would fix
+`CustomStructureDefinition` to a different URN. Flattening keeps every instance
+in one namespace. Note that the `abstract="true"` on `ChartBaseType` is the
+XML Schema device described at the start of this section and has nothing to do
+with `isAbstract`.
+
+Flattening means a generator must be able to resolve the whole chain. A
+definition whose chain cannot be resolved cannot have a schema generated, and
+its instances are treated like those of any unknown definition.
+
+Because every reference in the chain names an explicit version, the schema
+remains a function of the definition alone: one version of a definition always
+resolves to the same chain and always generates the same schema.
+
+Because the references between a definition and what it inherits cross from one
+definition to another, the standard schemas do not check them: that
+`type="AxisType"` or `extendsType="AxisType"` names an existing custom type is
+left to the system for every CSD, along with the rules listed above.
 
 ## 3. Custom Types
 
@@ -325,7 +477,10 @@ The `sdmxClassName` of a custom type plays no part in the generated schema. It
 is the class used when the URN of an object of that type is generated —
 `urn:sdmx:org.sdmx.infomodel.custom.imf.PivotTableRow=OECD:POP_SEX_AGE(1.0.0).SEX_ROW`
 for the `SEX_ROW` object in the sample — and each type in an extension chain
-must declare its own so that those URNs stay unique. Nested objects inherit the
+must declare its own so that those URNs stay unique. The one exception is a
+custom type inherited from an abstract definition, whose class name is prefixed
+with that of the definition being generated (see *Abstract definitions and
+extension* in section 2). Nested objects inherit the
 optional `urn` attribute from `common:IdentifiableType` and may report it, as
 the samples do; a generator may additionally restrict that attribute to the
 type's own class in the same way section 2 does for the root, but the standard
@@ -545,6 +700,7 @@ tightest type in the common namespace:
 | one `Target` with an SDMX `class` which has a dedicated reference type | that type, e.g. `common:DataflowReferenceType` |
 | several `Target` elements | an anonymous `xs:union` of their reference types |
 | one `Target` with a package qualified custom `class` (e.g. `custom.imf.PivotTable`) | `common:CustomInstanceUrnReferenceType`, restricted by pattern to that class (as in section 2) |
+| one `Target` with the custom `class` of an abstract definition (e.g. `custom.imf.Visualisation`) | `common:CustomInstanceUrnReferenceType`, unrestricted |
 | no `Target`, or `class="Any"` | `common:UrnReferenceType` |
 
 ```xml
@@ -573,6 +729,14 @@ and, for a property that may point at either of two classes:
     </xs:simpleType>
 </xs:element>
 ```
+
+A target which is the class of an abstract definition admits an instance of any
+definition extending it, and the URN of such an instance carries the extending
+definition's class (`custom.imf.Chart`), not the abstract one. The set of
+extending definitions is open — any agency may add one later — so no pattern can
+enumerate them, and whether the referenced instance really is a visualisation is
+left to the system. A generator has to resolve the target definition to know
+whether it is abstract; if it cannot, it must not narrow the type.
 
 Use the `…ReferenceType` family rather than the `…UrnType` family: the reference
 types accept wildcarded and late bound versions as well as absolute ones.
@@ -649,9 +813,10 @@ can be present in an instance so no ordering question arises for the reader.
 
 The generated schemas each validate one instance element. To validate a whole
 message you need a small wrapper schema which pulls in the standard SDMX schemas
-and the generated schema of every definition the system knows about.
-`csd_validation.xsd` in the samples folder is a worked example, covering two
-CSDs:
+and the generated schema of every non-abstract definition the system knows
+about. An abstract definition contributes no import of its own.
+`csd_validation.xsd` in the samples folder is a worked example; reduced to two
+CSDs it reads:
 
 ```xml
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
@@ -704,10 +869,11 @@ right namespace which references a different definition is rejected.
 
 # Examples
 
-Three custom structure definitions — one of each `base`, and one which references
-the instances of the other two — with the derived schema and a conforming
-instance for each. They are the XML equivalents of the samples
-in `docs/structure_message` in the
+Five custom structure definitions — one of each `base`, one which references
+the instances of those two, and an abstract definition with one which extends
+it — with the derived schema and a conforming instance for each non-abstract
+one. The pivot table, glossary and dashboard are the XML equivalents of the
+samples in `docs/structure_message` in the
 [sdmx-json](https://github.com/sdmx-twg/sdmx-json) repository, so the two
 formats can be compared side by side.
 
@@ -722,10 +888,14 @@ formats can be compared side by side.
 | `dashboard_csd.xml` | A CSD maintained by OECD whose panels reference the instances of the two IMF definitions above: a `Reference` to a `custom.imf.PivotTable` and to a `customscheme.imf.Glossary`, and `IndirectReference`s to a `custom.imf.PivotTableRow` and a `customscheme.imf.GlossaryTerm` within them. Also shows an indirect reference whose context is a property of the definition rather than a sibling. |
 | `dashboard_1.0.0.xsd` | The schema derived from it, showing how a custom target class becomes a pattern-narrowed `common:CustomInstanceUrnReferenceType`. |
 | `dashboard_instance.xml` | A dashboard maintained by ECB, conforming to the OECD definition, over the pivot table and glossary instances above. |
-| `csd_validation.xsd` | The wrapper described in the previous section, covering all three definitions. |
+| `visualisation_csd.xml` | An abstract CSD (`isAbstract="true"`) holding the properties and custom type common to visualisations of a dataflow. It has no derived schema and no instances. |
+| `chart_csd.xml` | A CSD whose `base` is a reference to the abstract one, adding its own properties, extending an inherited custom type and using an inherited property as the context of an indirect reference. |
+| `chart_1.0.0.xsd` | The schema derived from it, with the inherited content flattened in. |
+| `chart_instance.xml` | A chart maintained by OECD, conforming to the IMF `CHART` definition. |
+| `csd_validation.xsd` | The wrapper described in the previous section, covering the four non-abstract definitions. |
 
-All ten are in the `samples/Custom Structure Definition` folder. To validate
-the three instances in full, validate them against `csd_validation.xsd` with any
+All fourteen are in the `samples/Custom Structure Definition` folder. To validate
+the four instances in full, validate them against `csd_validation.xsd` with any
 XML Schema 1.0 validator; the `../../schemas/` locations resolve to the standard
 schemas in this repository. Validating them against `SDMXMessage.xsd` alone
 checks the message and the maintainable parts only, and passes over the custom
