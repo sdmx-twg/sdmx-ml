@@ -5864,7 +5864,7 @@ isPartialLanguage?, isExternalReference?, serviceURL?, structureURL?, hasFormalL
 Content:
 
 ```text
-Annotations?, Link*, Name+, Description*, Level?, HierarchicalCode+
+Annotations?, Link*, Name+, Description*, Level?, HierarchicalCode*
 ```
 
 Attribute Documentation:
