@@ -300,9 +300,9 @@ The rules the definitions themselves must follow are:
   The extending definition may itself be abstract, so chains can be of any
   depth, but they must be acyclic. A non-abstract definition is therefore always
   a leaf, and the class in an instance URN identifies exactly one definition.
-- **Every chain ends at an SDMX base type.** Following the `base` references
+- **Every chain ends at an SDMx base type.** Following the `base` references
   upwards always arrives at a definition whose `base` is `Maintainable` or
-  `ItemScheme`, and that is the SDMX base type of every definition in the chain.
+  `ItemScheme`, and that is the SDMx base type of every definition in the chain.
   Wherever these rules say "when `base="ItemScheme"`" they mean that resolved
   type, and it is what selects `custom` or `customscheme` as the root package
   token of the instance URN. When it is `ItemScheme`, an abstract definition may
@@ -872,8 +872,8 @@ right namespace which references a different definition is rejected.
 Five custom structure definitions — one of each `base`, one which references
 the instances of those two, and an abstract definition with one which extends
 it — with the derived schema and a conforming instance for each non-abstract
-one. The pivot table, glossary and dashboard are the XML equivalents of the
-samples in `docs/structure_message` in the
+one. They are the XML equivalents of the samples
+in `docs/structure_message` in the
 [sdmx-json](https://github.com/sdmx-twg/sdmx-json) repository, so the two
 formats can be compared side by side.
 

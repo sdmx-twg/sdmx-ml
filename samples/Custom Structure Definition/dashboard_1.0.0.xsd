@@ -25,7 +25,7 @@
 
 	<xs:simpleType name="GlossaryReferenceType">
 		<xs:annotation>
-			<xs:documentation>Generated from the Target class customscheme.imf.Glossary of the glossary property: a reference to an instance of another custom structure definition narrows common:CustomInstanceUrnReferenceType by a pattern to the target class, in the same way section 2 narrows the urn attribute of the instance itself. The class is all that is needed to write the pattern, so the referenced definition does not have to be resolved; its version does not take part.</xs:documentation>
+			<xs:documentation>Generated from the Target class customscheme.imf.Glossary of the glossary property: a reference to an instance of another custom structure definition narrows common:CustomInstanceUrnReferenceType by a pattern to the target class, in the same way section 2 narrows the urn attribute of the instance itself. The class is all that is needed to write the pattern, and the version of the referenced definition does not take part; the definition is resolved only to establish that it is not abstract, as a reference to the class of an abstract definition is not narrowed.</xs:documentation>
 		</xs:annotation>
 		<xs:restriction base="common:CustomInstanceUrnReferenceType">
 			<xs:pattern value=".+\.customscheme\.imf\.Glossary=.+"/>
