@@ -82,7 +82,7 @@
 
 	<xs:complexType abstract="true" name="PanelTypeBaseType">
 		<xs:annotation>
-			<xs:documentation>Generated from custom type PanelType (extends Nameable, sdmxClassName DashboardPanel). Restricts NameableType to require the id, which is used for the automatic generation of the object URN (e.g. urn:sdmx:org.sdmx.infomodel.custom.oecd.DashboardPanel=ECB:POP_DASHBOARD(1.0.0).SEX_PANEL).</xs:documentation>
+			<xs:documentation>Generated from custom type PanelType (extends Nameable, sdmxClassName Panel, giving the URN class DashboardPanel). Restricts NameableType to require the id, which is used for the automatic generation of the object URN (e.g. urn:sdmx:org.sdmx.infomodel.custom.oecd.DashboardPanel=ECB:POP_DASHBOARD(1.0.0).SEX_PANEL).</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:restriction base="common:NameableType">

@@ -30,7 +30,7 @@
 				<str:Property id="series" minOccurs="0" maxOccurs="unbounded">
 					<str:CustomTypeReference type="SeriesType"/>
 				</str:Property>
-				<str:CustomType id="SeriesType" extendsType="AxisType" sdmxClassName="ChartSeries">
+				<str:CustomType id="SeriesType" extendsType="AxisType" sdmxClassName="Series">
 					<com:Name xml:lang="en">Series</com:Name>
 					<com:Description xml:lang="en">The dimension whose values distinguish the series of the chart. Extends AxisType, a custom type inherited from the extended definition, and adds a colour palette.</com:Description>
 					<str:Property id="palette" minOccurs="0" maxOccurs="1">

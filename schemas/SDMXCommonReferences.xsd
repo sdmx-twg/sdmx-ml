@@ -553,10 +553,10 @@
 
 	<xs:simpleType name="CustomStructureDefinitionUrnType">
 		<xs:annotation>
-			<xs:documentation>Urn type for a custom structure definition.</xs:documentation>
+			<xs:documentation>Urn type for a custom structure definition. A custom structure definition is always semantically versioned (major.minor.patch[-extension]), so the legacy version format is not permitted.</xs:documentation>
 		</xs:annotation>
 		<xs:restriction base="MaintainableUrnType">
-			<xs:pattern value=".+\.csd\.CustomStructureDefinition=.+"/>
+			<xs:pattern value=".+\.csd\.CustomStructureDefinition=.+\((0|[1-9]\d*)(\.(0|[1-9]\d*)){2}(\-(([A-Za-z\-]|([A-Za-z\-][A-Za-z0-9\-]+)|([A-Za-z0-9\-]+[A-Za-z\-][A-Za-z0-9\-]*))|(0|[1-9][0-9]*))(\.(([A-Za-z\-]|([A-Za-z\-][A-Za-z0-9\-]+)|([A-Za-z0-9\-]+[A-Za-z\-][A-Za-z0-9\-]*))|(0|[1-9][0-9]*)))*)?\)"/>
 		</xs:restriction>
 	</xs:simpleType>
 

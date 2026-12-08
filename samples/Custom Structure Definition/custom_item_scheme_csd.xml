@@ -28,7 +28,7 @@
 						<str:Target class="Concept"/>
 					</str:Reference>
 				</str:Property>
-				<str:CustomType id="TermType" extends="Nameable" sdmxClassName="GlossaryTerm">
+				<str:CustomType id="TermType" extends="Nameable" sdmxClassName="Term">
 					<com:Name xml:lang="en">Glossary term</com:Name>
 					<com:Description xml:lang="en">A glossary term. Plays the Item role of the scheme and so must extend Nameable.</com:Description>
 					<str:Property id="definition" maxOccurs="unbounded">

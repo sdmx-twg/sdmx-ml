@@ -88,6 +88,11 @@
 					</xs:element>
 				</xs:sequence>
 				<xs:attribute name="urn" type="common:CustomStructureDefinitionUrnType" use="optional"/>
+				<xs:attribute name="version" type="common:SemanticVersionNumberType" use="required">
+					<xs:annotation>
+						<xs:documentation>The version of a custom structure definition is mandatory and is a semantic version (major.minor.patch[-extension]); the legacy version format is not permitted. A custom structure definition describes a class, on which its instances, and the definitions which extend it, depend. Semantic versioning gives them the stability which that requires: a stable version does not change, and the version number of a new version states whether the change is backwards compatible. Instances of a custom structure definition are not restricted in this way, and may use either the legacy or the semantic version format.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
 			</xs:restriction>
 		</xs:complexContent>
 	</xs:complexType>
@@ -213,7 +218,7 @@
 		</xs:annotation>
 		<xs:attribute name="targetClass" type="common:ReferenceTargetClassType" use="required">
 			<xs:annotation>
-				<xs:documentation>The targetClass attribute indicates the class of the object identified by the property value. The class is either a class of the SDMX Information Model (e.g. Dimension, Code), or the class of an object within instances of a custom structure definition qualified by the URN package of the instances (e.g. custom.imf.PivotTableRow, customscheme.oecd.GlossaryTerm). A qualified class may be that of the instances themselves or of an identifiable custom type within them; which of the two is determined by the custom structure definition which declares the class. If the class is that of a custom type declared in an abstract custom structure definition (e.g. custom.imf.Axis), the object may be of that type within an instance of any definition which inherits it.</xs:documentation>
+				<xs:documentation>The targetClass attribute indicates the class of the object identified by the property value. The class is either a class of the SDMX Information Model (e.g. Dimension, Code), or the class of an object within instances of a custom structure definition qualified by the URN package of the instances (e.g. custom.imf.PivotTableRow, customscheme.oecd.GlossaryTerm). A qualified class may be that of the instances themselves or of an identifiable custom type within them; which of the two is determined by the custom structure definition which declares the class.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 		<xs:attribute name="context" type="common:NCNameIDType" use="required">
@@ -283,7 +288,7 @@
 		</xs:attribute>
 		<xs:attribute name="sdmxClassName" type="common:ClassNameType" use="optional">
 			<xs:annotation>
-				<xs:documentation>The sdmxClassName attribute holds the class name used for the automatic generation of URNs of objects of this type within an instance (e.g. PivotTableRow). It is required when the custom type extends, directly or transitively, Identifiable or Nameable, and must not be used for purely annotatable types. Each type in an extension chain must declare its own, unique class name so that generated URNs remain unique. For a custom type declared in a non-abstract custom structure definition, the class name is used in generated URNs as it stands (e.g. custom.imf.PivotTableRow). A custom type declared in an abstract custom structure definition is inherited by every definition which extends that definition, so its class name alone would not make the generated URNs unique: within instances of a non-abstract definition, the class of objects of an inherited custom type is the class name of that non-abstract definition followed by the class name of the custom type, in the URN package of that definition (e.g. a custom type with the class name Axis, inherited by a definition with the class name Chart maintained by IMF, gives custom.imf.ChartAxis). The maintenance agency of the non-abstract definition is responsible for ensuring that a class name derived in this way is not otherwise used by a definition which it maintains. The class name of the custom type qualified by the package of the abstract definition which declares it (e.g. custom.imf.Axis) is never the class of a URN; like the class name of the abstract definition, it identifies the objects of that type collectively, across the instances of every definition which inherits the type.</xs:documentation>
+				<xs:documentation>The sdmxClassName attribute holds the class name from which the URNs of objects of this type within an instance are generated (e.g. Row). It is required when the custom type extends, directly or transitively, Identifiable or Nameable, and must not be used for purely annotatable types. The class name need only be unique within the custom structure definition, including the custom types which the definition inherits, and each type in an extension chain must declare its own. It is not used in a URN as it stands: the class of the objects is the class name of the custom structure definition to which the instance conforms followed by the class name of the custom type, in the URN package of that definition (e.g. a custom type with the class name Row, in a definition with the class name PivotTable maintained by IMF, gives custom.imf.PivotTableRow). Two definitions may therefore each declare a custom type with the same class name, and a custom type which is inherited from an abstract definition by several definitions has a different class in the instances of each, so that generated URNs are always unique. The maintenance agency of the definition is responsible for ensuring that a class derived in this way is not the same as the class of another definition which it maintains.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
 	</xs:complexType>

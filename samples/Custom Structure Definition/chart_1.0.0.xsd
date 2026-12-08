@@ -86,7 +86,7 @@
 
 	<xs:complexType abstract="true" name="AxisTypeBaseType">
 		<xs:annotation>
-			<xs:documentation>Generated from custom type AxisType (extends Identifiable, sdmxClassName Axis), inherited from VISUALISATION. Restricts IdentifiableType to require the id, which is used for the automatic generation of the object URN. As the type is inherited from an abstract definition, the URN class is the class name of CHART followed by that of the type (e.g. urn:sdmx:org.sdmx.infomodel.custom.imf.ChartAxis=OECD:POP_BY_AGE(1.0.0).X).</xs:documentation>
+			<xs:documentation>Generated from custom type AxisType (extends Identifiable, sdmxClassName Axis), inherited from VISUALISATION. Restricts IdentifiableType to require the id, which is used for the automatic generation of the object URN. The URN class is the class name of CHART followed by that of the type, ChartAxis (e.g. urn:sdmx:org.sdmx.infomodel.custom.imf.ChartAxis=OECD:POP_BY_AGE(1.0.0).X).</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:restriction base="common:IdentifiableType">
@@ -111,7 +111,7 @@
 
 	<xs:complexType name="SeriesTypeType">
 		<xs:annotation>
-			<xs:documentation>Generated from custom type SeriesType (extendsType AxisType, sdmxClassName ChartSeries), declared by CHART. Extends the generated type of the inherited AxisType, adding only the subtype's own properties.</xs:documentation>
+			<xs:documentation>Generated from custom type SeriesType (extendsType AxisType, sdmxClassName Series), declared by CHART. Extends the generated type of the inherited AxisType, adding only the subtype's own properties.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="AxisTypeType">

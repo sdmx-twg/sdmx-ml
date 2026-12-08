@@ -27,7 +27,7 @@
 				<str:Property id="panels" minOccurs="0" maxOccurs="unbounded">
 					<str:CustomTypeReference type="PanelType"/>
 				</str:Property>
-				<str:CustomType id="PanelType" extends="Nameable" sdmxClassName="DashboardPanel">
+				<str:CustomType id="PanelType" extends="Nameable" sdmxClassName="Panel">
 					<com:Name xml:lang="en">Dashboard panel</com:Name>
 					<com:Description xml:lang="en">One panel of the dashboard, presenting a single pivot table.</com:Description>
 					<str:Property id="table" maxOccurs="1">
@@ -37,7 +37,7 @@
 						</str:Reference>
 					</str:Property>
 					<str:Property id="pinnedRow" minOccurs="0" maxOccurs="1">
-						<com:Description xml:lang="en">The identifier of the row of the referenced pivot table to pin at the top of the panel. An indirect reference whose target class names an object within instances of a custom structure definition: PivotTableRow is a custom type of the IMF PIVOT_TABLE definition, so the identifier is resolved against the pivot table referenced by the sibling 'table' property.</com:Description>
+						<com:Description xml:lang="en">The identifier of the row of the referenced pivot table to pin at the top of the panel. An indirect reference whose target class names an object within instances of a custom structure definition: PivotTableRow is the class of the rows of the IMF PIVOT_TABLE definition (its class name, PivotTable, followed by that of the custom type, Row), so the identifier is resolved against the pivot table referenced by the sibling 'table' property.</com:Description>
 						<str:IndirectReference targetClass="custom.imf.PivotTableRow" context="table"/>
 					</str:Property>
 					<str:Property id="term" minOccurs="0" maxOccurs="1">

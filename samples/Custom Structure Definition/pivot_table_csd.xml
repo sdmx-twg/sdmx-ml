@@ -33,9 +33,9 @@
 				<str:Property id="slice" minOccurs="0" maxOccurs="unbounded">
 					<str:CustomTypeReference type="SliceType"/>
 				</str:Property>
-				<str:CustomType id="RowColType" extends="Nameable" sdmxClassName="PivotTableRow">
+				<str:CustomType id="RowColType" extends="Nameable" sdmxClassName="Row">
 					<com:Name xml:lang="en">Row or Column</com:Name>
-					<com:Description xml:lang="en">A row or column of the pivot table, bound to a dimension of the dataflow. As a nameable type, instances of this type have an id, a name, and a generated URN using the PivotTableRow class.</com:Description>
+					<com:Description xml:lang="en">A row or column of the pivot table, bound to a dimension of the dataflow. As a nameable type, instances of this type have an id, a name, and a generated URN whose class, PivotTableRow, is the class name of the definition followed by the class name of this type.</com:Description>
 					<str:Property id="level" minOccurs="0" maxOccurs="1">
 						<str:ValueFormat textType="Integer" minValue="0"/>
 					</str:Property>
@@ -56,7 +56,7 @@
 						<str:Member property="headingCode"/>
 					</str:MutuallyExclusive>
 				</str:CustomType>
-				<str:CustomType id="SliceType" extendsType="RowColType" sdmxClassName="PivotTableSlice">
+				<str:CustomType id="SliceType" extendsType="RowColType" sdmxClassName="Slice">
 					<com:Name xml:lang="en">Slice</com:Name>
 					<com:Description xml:lang="en">A slice of the pivot table. Extends RowColType, inheriting its properties, and adds a fixed position. Declares its own class name so that generated URNs remain unique.</com:Description>
 					<str:Property id="position" minOccurs="0" maxOccurs="1">

@@ -290,12 +290,21 @@ which extends it:
     <str:Property id="series" minOccurs="0" maxOccurs="unbounded">
         <str:CustomTypeReference type="SeriesType"/>
     </str:Property>
-    <str:CustomType id="SeriesType" extendsType="AxisType" sdmxClassName="ChartSeries"> … </str:CustomType>
+    <str:CustomType id="SeriesType" extendsType="AxisType" sdmxClassName="Series"> … </str:CustomType>
 </str:CustomStructureDefinition>
 ```
 
 The rules the definitions themselves must follow are:
 
+- **A definition is semantically versioned.** The `version` of a CSD is
+  mandatory and must be a semantic version (`1.0.0`, or `1.0.0-draft`); the
+  legacy two part format (`1.0`) is rejected by the standard schema, in the
+  `version` attribute, in the `urn` and in a `base` reference. A legacy version
+  is fully mutable, and a definition is a class on which its instances, their
+  generated schema and the definitions extending it all depend, so it has to be
+  able to promise that a version does not change. The instances are not
+  restricted: a custom structure instance is ordinary metadata and may use a
+  two part or a three part version.
 - **Only an abstract definition may be a base**, and a definition has one base.
   The extending definition may itself be abstract, so chains can be of any
   depth, but they must be acyclic. A non-abstract definition is therefore always
@@ -315,24 +324,11 @@ The rules the definitions themselves must follow are:
   `custom.imf.Visualisation` maintained by an agency, say, and get back charts
   and any other kind of visualisation. It is also a valid reference target (see
   section 5b).
-- **An inherited identifiable custom type takes a class per extending
-  definition.** `AxisType` is declared once, in the abstract definition, with
-  the class name `Axis`, but it is inherited by every definition extending
-  `VISUALISATION`. If its objects all took the URN class `custom.imf.Axis`, an
-  axis `X` of a chart `OECD:POP(1.0.0)` and an axis `X` of a map
-  `OECD:POP(1.0.0)` — two different instances, of two different classes — would
-  generate the same URN. So within instances of a non-abstract definition, the
-  class of an inherited custom type is **the class name of that definition
-  followed by the class name of the type**, in that definition's own package:
-  `custom.imf.ChartAxis` for the axes of a chart, `custom.imf.MapAxis` for those
-  of a map. Nothing is declared for this; the name is derived, so every system
-  arrives at the same URN. The agency of the extending definition is responsible
-  for the derived name not clashing with another class it maintains. A custom
-  type which the extending definition declares itself keeps its declared class
-  name — `SeriesType` is `custom.imf.ChartSeries` — and `custom.imf.Axis`, like
-  `custom.imf.Visualisation`, appears in no URN but names the axes of every kind
-  of visualisation collectively, for example as the `targetClass` of an indirect
-  reference.
+- **Inherited custom types need no special treatment for their URNs.** The URN
+  class of a nested object is always the class name of the definition of the
+  instance followed by the class name of its custom type (section 3), so an
+  axis is a `custom.imf.ChartAxis` in a chart and would be a
+  `custom.imf.MapAxis` in a map, although `AxisType` is declared only once.
 - **Extension is additive only**, as it is for custom types. An extending
   definition must not declare a property or custom type whose identifier it
   inherits, and its `MutuallyExclusive` sets may only name properties which it
@@ -474,17 +470,29 @@ restricting and the type extends `common:AnnotableType` directly. `ItemScheme`
 is not available to a custom type; it is a base for the definition itself only.
 
 The `sdmxClassName` of a custom type plays no part in the generated schema. It
-is the class used when the URN of an object of that type is generated —
-`urn:sdmx:org.sdmx.infomodel.custom.imf.PivotTableRow=OECD:POP_SEX_AGE(1.0.0).SEX_ROW`
-for the `SEX_ROW` object in the sample — and each type in an extension chain
-must declare its own so that those URNs stay unique. The one exception is a
-custom type inherited from an abstract definition, whose class name is prefixed
-with that of the definition being generated (see *Abstract definitions and
-extension* in section 2). Nested objects inherit the
-optional `urn` attribute from `common:IdentifiableType` and may report it, as
-the samples do; a generator may additionally restrict that attribute to the
-type's own class in the same way section 2 does for the root, but the standard
-type is sufficient.
+is used when the URN of an object of that type is generated, and it is not used
+as it stands: the class in the URN is **the class name of the definition
+followed by the class name of the custom type**, in the package of the
+definition. `RowColType` declares the class name `Row` in a definition whose
+class name is `PivotTable`, so the `SEX_ROW` object in the sample is
+
+```
+urn:sdmx:org.sdmx.infomodel.custom.imf.PivotTableRow=OECD:POP_SEX_AGE(1.0.0).SEX_ROW
+```
+
+The URN of a nested object does not otherwise say which class of instance it
+is in, so without the prefix a `Row` of a pivot table `OECD:POP(1.0.0)` and a
+`Row` of some other custom structure `OECD:POP(1.0.0)` would have the same URN.
+With it, the class name of a custom type only has to be unique within its own
+definition; each type in an extension chain declares its own. The agency is
+responsible for a derived class not being the same as the class of another
+definition it maintains. This derived, package qualified class is also what a
+`targetClass` names (`custom.imf.PivotTableRow`).
+
+Nested objects inherit the optional `urn` attribute from
+`common:IdentifiableType` and may report it, as the samples do; a generator may
+additionally restrict that attribute to the derived class in the same way
+section 2 does for the root, but the standard type is sufficient.
 
 ### Recursion
 
@@ -793,7 +801,8 @@ can be present in an instance so no ordering question arises for the reader.
 ## 6. What is deliberately not generated
 
 - **Consistency of the `urn` attribute.** The URN of a row, a glossary term and
-  so on is derived from the instance, the class name of its type and the id path
+  so on is derived from the instance, the class names of its definition and of
+  its type, and the id path
   of its identifiable ancestors. The generated schema types the root instance
   URN (section 2) but does not check that a reported URN agrees with the value
   the derivation would produce, nor that a nested object's URN matches its
