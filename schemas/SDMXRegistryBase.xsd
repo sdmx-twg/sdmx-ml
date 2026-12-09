@@ -112,25 +112,25 @@
 							</xs:annotation>
 						</xs:element>
 					</xs:choice>
-					<xs:element name="Datasource" type="DataSourceType">
+					<xs:element name="DataSource" type="DataSourceType">
 						<xs:annotation>
-							<xs:documentation>Datasource identifies where the registered data can be retrieved, either as one or more files or from one or more SDMX-REST APIs.</xs:documentation>
+							<xs:documentation>DataSource identifies where the registered data can be retrieved, either as one or more files or from one or more SDMX-REST APIs.</xs:documentation>
 						</xs:annotation>
-						<xs:unique name="Datasource_UniqueFileURL">
+						<xs:unique name="DataSource_UniqueFileURL">
 							<xs:annotation>
 								<xs:documentation>Each file in a registration must have a distinct url.</xs:documentation>
 							</xs:annotation>
 							<xs:selector xpath="registry:File"/>
 							<xs:field xpath="@url"/>
 						</xs:unique>
-						<xs:unique name="Datasource_UniqueFileFormat">
+						<xs:unique name="DataSource_UniqueFileFormat">
 							<xs:annotation>
 								<xs:documentation>Each file in a registration must have a distinct format. Where more than one file is provided, each must have a format; this cannot be enforced by the schema.</xs:documentation>
 							</xs:annotation>
 							<xs:selector xpath="registry:File"/>
 							<xs:field xpath="@format"/>
 						</xs:unique>
-						<xs:unique name="Datasource_UniqueSdmxApi">
+						<xs:unique name="DataSource_UniqueSdmxApi">
 							<xs:annotation>
 								<xs:documentation>Each SDMX-REST API in a registration must have a distinct combination of entry point and SDMX-REST API version.</xs:documentation>
 							</xs:annotation>

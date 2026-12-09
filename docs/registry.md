@@ -65,9 +65,9 @@ Example:
   <DataRegistrations>
     <DataRegistration id="REG_00101">
       <ProvisionAgreement>urn:sdmx:org.sdmx.infomodel.registry.ProvisionAgreement=ACME:PA_1(1.0)</ProvisionAgreement>
-      <Datasource>
+      <DataSource>
         <File url="https://example.org/data.csv" format="application/vnd.sdmx.data+csv;version=2.1.0"/>
-      </Datasource>
+      </DataSource>
     </DataRegistration>
   </DataRegistrations>
   <MetadataRegistrations>
@@ -157,7 +157,7 @@ id?, lastUpdated?
 Content:
 
 ```text
-(ProvisionAgreement | Dataflow | DataStructure), Datasource
+(ProvisionAgreement | Dataflow | DataStructure), DataSource
 ```
 
 Element Documentation:
@@ -167,16 +167,16 @@ Element Documentation:
 | ProvisionAgreement | ProvisionAgreementReferenceType | ProvisionAgreement provides a reference to the provision agreement that the data is being registered against.  |
 | Dataflow           | DataflowReferenceType           | Dataflow provides a reference to the dataflow that the data is being registered against.                       |
 | DataStructure      | DataStructureReferenceType      | DataStructure provides a reference to the data structure definition that the data is being registered against. |
-| Datasource         | DataSourceType                  | Datasource identifies where the registered data can be retrieved, either as one or more files or from one or more SDMX-REST APIs. |
+| DataSource         | DataSourceType                  | DataSource identifies where the registered data can be retrieved, either as one or more files or from one or more SDMX-REST APIs. |
 
 Example:
 
 ```xml
 <DataRegistration>
   <ProvisionAgreement>urn:sdmx:org.sdmx.infomodel.registry.ProvisionAgreement=ACME:PA_1(1.0)</ProvisionAgreement>
-  <Datasource>
+  <DataSource>
     <File url="https://example.org/data.csv" format="application/vnd.sdmx.data+csv;version=2.1.0"/>
-  </Datasource>
+  </DataSource>
 </DataRegistration>
 ```
 
@@ -258,15 +258,15 @@ Identity Constraints:
 Example:
 
 ```xml
-<Datasource>
+<DataSource>
   <File url="https://example.org/data.csv" format="application/vnd.sdmx.data+csv;version=2.1.0"/>
   <File url="https://example.org/data.json" format="application/vnd.sdmx.data+json;version=2.0.0"/>
-</Datasource>
+</DataSource>
 
-<Datasource>
+<DataSource>
   <SdmxApi entryPoint="https://example.org/sdmx/v1" sdmxApiVersion="1.5"/>
   <SdmxApi entryPoint="https://example.org/sdmx/v2" sdmxApiVersion="2.1"/>
-</Datasource>
+</DataSource>
 ```
 
 **MetadataSourceType:** MetadataSourceType specifies where reference metadata can be retrieved. Either one

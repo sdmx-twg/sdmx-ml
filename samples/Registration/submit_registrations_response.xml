@@ -15,11 +15,11 @@
 		<reg:RegistrationStatus>
 			<reg:DataRegistration id="REG_00101" lastUpdated="2026-11-19T09:00:05Z">
 				<reg:ProvisionAgreement>urn:sdmx:org.sdmx.infomodel.registry.ProvisionAgreement=ECB:EXR_ECB(1.0)</reg:ProvisionAgreement>
-				<reg:Datasource>
+				<reg:DataSource>
 					<reg:File url="https://data.example.org/files/ECB_EXR_2026.csv" format="application/vnd.sdmx.data+csv;version=2.1.0"/>
 					<reg:File url="https://data.example.org/files/ECB_EXR_2026.json" format="application/vnd.sdmx.data+json;version=2.0.0"/>
 					<reg:File url="https://data.example.org/files/ECB_EXR_2026.xml" format="application/vnd.sdmx.data+xml;version=3.1.0"/>
-				</reg:Datasource>
+				</reg:DataSource>
 			</reg:DataRegistration>
 			<reg:StatusMessage status="Success"/>
 		</reg:RegistrationStatus>
@@ -36,10 +36,10 @@
 		<reg:RegistrationStatus>
 			<reg:DataRegistration>
 				<reg:Dataflow>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ECB:EXR(1.0)</reg:Dataflow>
-				<reg:Datasource>
+				<reg:DataSource>
 					<reg:SdmxApi entryPoint="https://data.example.org/sdmx/v1" sdmxApiVersion="1.5"/>
 					<reg:SdmxApi entryPoint="https://data.example.org/sdmx/v2" sdmxApiVersion="2.1"/>
-				</reg:Datasource>
+				</reg:DataSource>
 			</reg:DataRegistration>
 			<reg:StatusMessage status="Failure">
 				<reg:MessageText code="404">

@@ -347,7 +347,7 @@ metadata sources:
 A registration is either a DataRegistration or a MetadataRegistration:
 
 - A DataRegistration references exactly one of a ProvisionAgreement,
-  Dataflow or DataStructure, and provides a Datasource.
+  Dataflow or DataStructure, and provides a DataSource.
 - A MetadataRegistration references exactly one of a
   MetadataProvisionAgreement, Metadataflow or MetadataStructure, and
   provides a MetadataSource.

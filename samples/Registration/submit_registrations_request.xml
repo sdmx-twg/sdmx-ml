@@ -16,30 +16,30 @@
 		<reg:RegistrationRequest action="Append">
 			<reg:DataRegistration>
 				<reg:ProvisionAgreement>urn:sdmx:org.sdmx.infomodel.registry.ProvisionAgreement=ECB:EXR_ECB(1.0)</reg:ProvisionAgreement>
-				<reg:Datasource>
+				<reg:DataSource>
 					<reg:File url="https://data.example.org/files/ECB_EXR_2026.csv" format="application/vnd.sdmx.data+csv;version=2.1.0"/>
 					<reg:File url="https://data.example.org/files/ECB_EXR_2026.json" format="application/vnd.sdmx.data+json;version=2.0.0"/>
 					<reg:File url="https://data.example.org/files/ECB_EXR_2026.xml" format="application/vnd.sdmx.data+xml;version=3.1.0"/>
-				</reg:Datasource>
+				</reg:DataSource>
 			</reg:DataRegistration>
 		</reg:RegistrationRequest>
 		<!-- Data registration against a dataflow, where the data can be queried from SDMX-REST API v1 and v2 entry points -->
 		<reg:RegistrationRequest action="Append">
 			<reg:DataRegistration>
 				<reg:Dataflow>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ECB:EXR(1.0)</reg:Dataflow>
-				<reg:Datasource>
+				<reg:DataSource>
 					<reg:SdmxApi entryPoint="https://data.example.org/sdmx/v1" sdmxApiVersion="1.5"/>
 					<reg:SdmxApi entryPoint="https://data.example.org/sdmx/v2" sdmxApiVersion="2.1"/>
-				</reg:Datasource>
+				</reg:DataSource>
 			</reg:DataRegistration>
 		</reg:RegistrationRequest>
 		<!-- Data registration against a data structure definition, where the data is a static SDMX-Parquet file -->
 		<reg:RegistrationRequest action="Append">
 			<reg:DataRegistration>
 				<reg:DataStructure>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ECB:ECB_EXR1(1.0)</reg:DataStructure>
-				<reg:Datasource>
+				<reg:DataSource>
 					<reg:File url="https://data.example.org/files/ECB_EXR_2026.parquet" format="application/vnd.sdmx.data+parquet;version=1.0.0"/>
-				</reg:Datasource>
+				</reg:DataSource>
 			</reg:DataRegistration>
 		</reg:RegistrationRequest>
 		<!-- Reference metadata registration against a metadata provision agreement, where the same metadata is published as static files in SDMX-JSON and SDMX-CSV -->
@@ -74,9 +74,9 @@
 		<reg:RegistrationRequest action="Append">
 			<reg:DataRegistration>
 				<reg:ProvisionAgreement>urn:sdmx:org.sdmx.infomodel.registry.ProvisionAgreement=ECB:EXR_ECB(1.0)</reg:ProvisionAgreement>
-				<reg:Datasource>
+				<reg:DataSource>
 					<reg:File url="https://data.example.org/files/ECB_EXR_2025.xml"/>
-				</reg:Datasource>
+				</reg:DataSource>
 			</reg:DataRegistration>
 		</reg:RegistrationRequest>
 	</mes:SubmitRegistrationsRequest>
