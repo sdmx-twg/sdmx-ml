@@ -45,7 +45,7 @@
 							<xs:documentation>In a formally leveled hierarchy, Level describes a group of codes which are characterised by homogeneous coding, and where the parent of each code in the group is at the same higher level of the hierarchy. In a value based hierarchy Level describes information about the codes at the specified nesting level. This structure is recursive to indicate the hierarchy of the levels.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="HierarchicalCode" type="HierarchicalCodeType" maxOccurs="unbounded">
+					<xs:element name="HierarchicalCode" type="HierarchicalCodeType" minOccurs="0" maxOccurs="unbounded">
 						<xs:annotation>
 							<xs:documentation>HierarchicalCode is used to assemble the codes from the codelist(s) referenced into a hierarchy.</xs:documentation>
 						</xs:annotation>
