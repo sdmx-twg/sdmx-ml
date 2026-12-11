@@ -303,9 +303,9 @@
 					<xs:documentation>Prepared is the date the message was prepared.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="Sender" type="SenderType">
+			<xs:element name="Sender" type="SenderType" minOccurs="0">
 				<xs:annotation>
-					<xs:documentation>Sender is information about the party that is transmitting the message.</xs:documentation>
+					<xs:documentation>Sender is information about the party that is transmitting the message. It is optional: a message without a Sender is equivalent to a message whose Sender has the id ZZZ.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:element name="Receiver" type="PartyType" minOccurs="0" maxOccurs="unbounded">
@@ -381,7 +381,7 @@
 					<xs:element name="ID" type="common:IDType"/>
 					<xs:element name="Test" type="xs:boolean" default="false"/>
 					<xs:element name="Prepared" type="HeaderTimeType"/>
-					<xs:element name="Sender" type="SenderType"/>
+					<xs:element name="Sender" type="SenderType" minOccurs="0"/>
 					<xs:element name="Receiver" type="PartyType" minOccurs="0" maxOccurs="unbounded"/>
 					<xs:element ref="common:Name" minOccurs="0" maxOccurs="unbounded"/>
 					<xs:element name="Source" type="common:TextType" minOccurs="0" maxOccurs="unbounded"/>					
@@ -400,7 +400,7 @@
                <xs:element name="ID" type="common:IDType"/>
                <xs:element name="Test" type="xs:boolean" default="false"/>
                <xs:element name="Prepared" type="HeaderTimeType"/>
-               <xs:element name="Sender" type="SenderType"/>
+               <xs:element name="Sender" type="SenderType" minOccurs="0"/>
                <xs:element name="Receiver" type="PartyType" minOccurs="0" maxOccurs="unbounded"/>
                <xs:element ref="common:Name" minOccurs="0" maxOccurs="unbounded"/>
                <xs:element name="Structure" type="common:StructureSpecificDataStructureType" maxOccurs="unbounded"/>
@@ -427,7 +427,7 @@
 					<xs:element name="ID" type="common:IDType"/>
 					<xs:element name="Test" type="xs:boolean" default="false"/>
 					<xs:element name="Prepared" type="HeaderTimeType"/>
-					<xs:element name="Sender" type="SenderType"/>
+					<xs:element name="Sender" type="SenderType" minOccurs="0"/>
 					<xs:element name="Receiver" type="PartyType" minOccurs="0" maxOccurs="unbounded"/>
 					<xs:element ref="common:Name" minOccurs="0" maxOccurs="unbounded"/>
 					<xs:element name="Structure" type="common:GenericMetadataStructureType" maxOccurs="unbounded"/>
@@ -451,7 +451,7 @@
 					<xs:element name="ID" type="common:IDType"/>
 					<xs:element name="Test" type="xs:boolean" default="false"/>
 					<xs:element name="Prepared" type="HeaderTimeType"/>
-					<xs:element name="Sender" type="SenderType"/>
+					<xs:element name="Sender" type="SenderType" minOccurs="0"/>
 					<xs:element name="Receiver" type="PartyType"/>
 				</xs:sequence>
 			</xs:restriction>
