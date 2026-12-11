@@ -196,6 +196,8 @@
 			<xs:enumeration value="VtlCodelistMapping"/>
 			<xs:enumeration value="VtlConceptMapping"/>
 			<xs:enumeration value="VtlDataflowMapping"/>
+			<xs:enumeration value="VtlDatasetMapping"/>
+			<xs:enumeration value="VtlExecution"/>
 			<xs:enumeration value="VtlMappingScheme"/>
 		</xs:restriction>
 	</xs:simpleType>
