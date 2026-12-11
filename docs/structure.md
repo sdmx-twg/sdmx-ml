@@ -4550,7 +4550,8 @@ Attributes:
 
 ```text
 id, urn?, uri?, version?, validFrom?, validTo?, agencyID,
-isPartialLanguage?, isExternalReference?, serviceURL?, structureURL?
+isPartialLanguage?, isExternalReference?, serviceURL?, structureURL?,
+isPartial?
 ```
 
 Content:
@@ -4575,6 +4576,7 @@ Attribute Documentation:
 | serviceURL                           | xs:anyURI            | Deprecated. The serviceURL attribute indicates the URL of an SDMX SOAP web service from which the details of the object can be retrieved. Note that this can be a registry or and SDMX structural metadata repository, as they both implement that same web service interface.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | structureURL                         | xs:anyURI            | The structureURL attribute indicates the URL of a SDMX-ML structure message (in the same version as the source document) in which the externally referenced object is contained. Note that this may be a URL of an SDMX RESTful web service which will return the referenced object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | isPartialLanguage (default: false)           | xs:boolean          | The isPartialLanguage attribute, if true, indicates that the object doesn't contain the complete set of all available languages, e.g., when obtained as a response to a GET query that requested specific languages through the HTTP header ‘Accept-Language’.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| isPartial (default: false)           | xs:boolean           | The isPartial, if true, indicates that only the relevant portion of the data structure definition is being communicated. This is used in cases where a data structure definition is returned in the context of a dataflow which uses only a subset of its dimensions, e.g. when querying for a dataflow and its descendants, or for a schema for a dataflow. In this case, the dimensions not used by the dataflow, as well as any groups and attributes which are not relevant for the dataflow, may be omitted. |
 
 Element Documentation:
 
