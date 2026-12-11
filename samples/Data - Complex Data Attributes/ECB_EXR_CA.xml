@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <message:StructureSpecificData xmlns:ss="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/data/structurespecific" 
-								xmlns:footer="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/message/footer" 
 								xmlns:ns1="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ECB:EXR(1.0):ObsLevelDim:TIME_PERIOD" 
 								xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/message" 
 								xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v3_2/common" 

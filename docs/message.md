@@ -13,6 +13,8 @@ with this is another sub-namespace,
 http://www.sdmx.org/resources/sdmxml/schemas/v3_2/message/footer. This
 namespace defines footer level information that is available in messages
 which might require non-standard payload information to be transmitted.
+The footer namespace only needs to be declared in messages that contain a
+Footer.
 
 In general, every message in SDMX follows common format of:
 
