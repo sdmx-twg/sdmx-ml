@@ -276,9 +276,9 @@
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="GeoCodelistBaseType">
-				<xs:attribute name="geoType" type="GeoCodelistTypeType" use="required">
+				<xs:attribute name="geoType" type="GeoCodelistTypeType" use="optional">
 					<xs:annotation>
-						<xs:documentation>The type of geographic codelist. The will be refined and provided a fixed value in the specific geographic codelist type implementations.</xs:documentation>
+						<xs:documentation>The type of geographic codelist. The will be refined and provided a fixed value in the specific geographic codelist type implementations. It is mandatory unless the codelist is an external reference (isExternalReference="true"), in which case it may be omitted.</xs:documentation>
 					</xs:annotation>
 				</xs:attribute>
 			</xs:extension>
@@ -317,7 +317,7 @@
 					<xs:element name="CodelistExtension" type="GeographicCodelistExtensionType" minOccurs="0" maxOccurs="unbounded"/>
 				</xs:sequence>
 				<xs:attribute name="urn" type="common:GeographicCodelistUrnType" use="optional"/>
-				<xs:attribute name="geoType" type="GeoCodelistTypeType" use="required" fixed="GeographicCodelist"/>
+				<xs:attribute name="geoType" type="GeoCodelistTypeType" use="optional" fixed="GeographicCodelist"/>
 			</xs:restriction>
 		</xs:complexContent>
 	</xs:complexType>
@@ -379,7 +379,7 @@
 					</xs:sequence>
 				</xs:sequence>
 				<xs:attribute name="urn" type="common:GeoGridCodelistUrnType" use="optional"/>
-				<xs:attribute name="geoType" type="GeoCodelistTypeType" use="required" fixed="GeoGridCodelist"/>
+				<xs:attribute name="geoType" type="GeoCodelistTypeType" use="optional" fixed="GeoGridCodelist"/>
 			</xs:restriction>
 		</xs:complexContent>
 	</xs:complexType>
@@ -391,9 +391,9 @@
 		<xs:complexContent>
 			<xs:extension base="GeoGridCodelistBaseType">
 				<xs:sequence>
-					<xs:element name="GridDefinition" type="xs:string">
+					<xs:element name="GridDefinition" type="xs:string" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>Contains a regular expression string corresponding to the grid definition for the GeoGrid Codelist.</xs:documentation>
+							<xs:documentation>Contains a regular expression string corresponding to the grid definition for the GeoGrid Codelist. It is mandatory unless the codelist is an external reference (isExternalReference="true"), in which case it may be omitted.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 				</xs:sequence>

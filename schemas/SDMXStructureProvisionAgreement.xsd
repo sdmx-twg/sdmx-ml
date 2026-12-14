@@ -39,14 +39,14 @@
 		<xs:complexContent>
 			<xs:extension base="ProvisionAgreementBaseType">
 				<xs:sequence>
-					<xs:element name="Dataflow" type="common:DataflowReferenceType">
+					<xs:element name="Dataflow" type="common:DataflowReferenceType" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>Dataflow provides a reference to a pre-existing dataflow in the registry. The reference is provided via a URN and/or a full set of reference fields.</xs:documentation>
+							<xs:documentation>Dataflow provides a reference to a pre-existing dataflow in the registry. The reference is provided via a URN and/or a full set of reference fields. It is mandatory unless the provision agreement is an external reference (isExternalReference="true"), in which case it may be omitted.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="DataProvider" type="common:DataProviderReferenceType">
+					<xs:element name="DataProvider" type="common:DataProviderReferenceType" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>DataProvider provides a reference to a pre-existing data provider in the registry. The reference is provided via a URN and/or a full set of reference fields.</xs:documentation>
+							<xs:documentation>DataProvider provides a reference to a pre-existing data provider in the registry. The reference is provided via a URN and/or a full set of reference fields. It is mandatory unless the provision agreement is an external reference (isExternalReference="true"), in which case it may be omitted.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 				</xs:sequence>
@@ -78,14 +78,14 @@
 		<xs:complexContent>
 			<xs:extension base="MetadataProvisionAgreementBaseType">
 				<xs:sequence>
-					<xs:element name="Metadataflow" type="common:MetadataflowReferenceType">
+					<xs:element name="Metadataflow" type="common:MetadataflowReferenceType" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>Metadataflow provides a reference to a pre-existing metadataflow in the registry. The reference is provided via a URN and/or a full set of reference fields.</xs:documentation>
+							<xs:documentation>Metadataflow provides a reference to a pre-existing metadataflow in the registry. The reference is provided via a URN and/or a full set of reference fields. It is mandatory unless the metadata provision agreement is an external reference (isExternalReference="true"), in which case it may be omitted.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="MetadataProvider" type="common:MetadataProviderReferenceType">
+					<xs:element name="MetadataProvider" type="common:MetadataProviderReferenceType" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>MetadataProvider provides a reference to a pre-existing metadata provider in the registry. The reference is provided via a URN and/or a full set of reference fields.</xs:documentation>
+							<xs:documentation>MetadataProvider provides a reference to a pre-existing metadata provider in the registry. The reference is provided via a URN and/or a full set of reference fields. It is mandatory unless the metadata provision agreement is an external reference (isExternalReference="true"), in which case it may be omitted.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 					<xs:element name="Target" type="common:WildcardUrnType" minOccurs="0" maxOccurs="unbounded">
