@@ -331,7 +331,9 @@ The rules the definitions themselves must follow are:
 - **Every chain ends at an SDMx base type.** Following the `base` references
   upwards always arrives at a definition whose `base` is `Maintainable` or
   `ItemScheme`, and that is the SDMx base type of every definition in the chain.
-  `base` is mandatory, in a stub as in a full definition, and has no default.
+  A `base` which is missing from a full definition is `Maintainable`; one which
+  is missing from a stub (`isExternalReference="true"`) is not stated, and the
+  full definition must be retrieved to determine it.
   Wherever these rules say "when `base="ItemScheme"`" they mean that resolved
   type, and it is what selects `custom` or `customscheme` as the root package
   token of the instance URN. When it is `ItemScheme`, an abstract definition may
