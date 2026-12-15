@@ -21,9 +21,9 @@
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ItemSchemeType">
-				<xs:attribute name="vtlVersion" type="xs:string" use="required">
+				<xs:attribute name="vtlVersion" type="xs:string" use="optional">
 					<xs:annotation>
-						<xs:documentation>Identifies the VTL version to which the items in the defined scheme comply (e.g. 2.2), which determines the syntax used in their definitions. It is mandatory. Note that definition schemes can only reference definition schemes using the same VTL version.</xs:documentation>
+						<xs:documentation>Identifies the VTL version to which the items in the defined scheme comply (e.g. 2.2), which determines the syntax used in their definitions. It is mandatory unless the scheme is an external reference (isExternalReference="true"), in which case it may be omitted. Note that definition schemes can only reference definition schemes using the same VTL version.</xs:documentation>
 					</xs:annotation>
 				</xs:attribute>
 			</xs:extension>
@@ -493,17 +493,17 @@
 
 	<xs:complexType name="VtlExecutionType">
 		<xs:annotation>
-			<xs:documentation>VtlExecutionType describes the structure of a VTL execution, which specifies how the data of the input VTL Data Sets of a transformation scheme are retrieved, so that the transformation scheme can be executed on the basis of its SDMX definition. A VTL execution is an execution configuration, maintained independently of the transformation scheme: several executions can reference the same transformation scheme, also one maintained by another organisation, and the sources of the data can change without a new version of the transformation scheme. It contains at most one data extraction for each input VTL Data Set; the data of the inputs without a data extraction are provided to the VTL engine at run time. As for the other maintainable artefacts, a VTL execution included as an external reference (isExternalReference="true") still contains the reference to its transformation scheme and at least one data extraction.</xs:documentation>
+			<xs:documentation>VtlExecutionType describes the structure of a VTL execution, which specifies how the data of the input VTL Data Sets of a transformation scheme are retrieved, so that the transformation scheme can be executed on the basis of its SDMX definition. A VTL execution is an execution configuration, maintained independently of the transformation scheme: several executions can reference the same transformation scheme, also one maintained by another organisation, and the sources of the data can change without a new version of the transformation scheme. It contains at most one data extraction for each input VTL Data Set; the data of the inputs without a data extraction are provided to the VTL engine at run time. Unless the VTL execution is an external reference (isExternalReference="true"), it must contain the reference to its transformation scheme and at least one data extraction.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="VtlExecutionBaseType">
 				<xs:sequence>
-					<xs:element name="TransformationScheme" type="common:TransformationSchemeReferenceType">
+					<xs:element name="TransformationScheme" type="common:TransformationSchemeReferenceType" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>References the transformation scheme to be executed.</xs:documentation>
+							<xs:documentation>References the transformation scheme to be executed. It is mandatory unless the VTL execution is an external reference (isExternalReference="true"), in which case it may be omitted.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:choice maxOccurs="unbounded">
+					<xs:choice minOccurs="0" maxOccurs="unbounded">
 						<xs:element name="QueryExtraction" type="QueryExtractionType">
 							<xs:annotation>
 								<xs:documentation>Retrieval of the data of an input VTL Data Set through a query to a web service compliant with the SDMX REST API.</xs:documentation>

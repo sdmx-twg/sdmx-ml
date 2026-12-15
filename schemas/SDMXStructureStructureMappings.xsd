@@ -39,14 +39,14 @@
 		<xs:complexContent>
 			<xs:extension base="ItemSchemeMapBaseType">
 				<xs:sequence>
-					<xs:element name="Source" type="common:MaintainableUrnReferenceType">
+					<xs:element name="Source" type="common:MaintainableUrnReferenceType" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>Source provides a reference to the item scheme which items are mapped from.</xs:documentation>
+							<xs:documentation>Source provides a reference to the item scheme which items are mapped from. It is mandatory unless the map is an external reference (isExternalReference="true"), in which case it may be omitted.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="Target" type="common:MaintainableUrnReferenceType">
+					<xs:element name="Target" type="common:MaintainableUrnReferenceType" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>Target provides a reference to the item scheme which items are mapped to.</xs:documentation>
+							<xs:documentation>Target provides a reference to the item scheme which items are mapped to. It is mandatory unless the map is an external reference (isExternalReference="true"), in which case it may be omitted.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 					<xs:element name="ItemMap" type="SingleValueMappingType" minOccurs="0" maxOccurs="unbounded"/>
@@ -66,8 +66,8 @@
 					<xs:element ref="common:Link" minOccurs="0" maxOccurs="unbounded"/>
 					<xs:element ref="common:Name" maxOccurs="unbounded"/>
 					<xs:element ref="common:Description" minOccurs="0" maxOccurs="unbounded"/>
-					<xs:element name="Source" type="common:OrganisationSchemeReferenceType"/>
-					<xs:element name="Target" type="common:OrganisationSchemeReferenceType"/>
+					<xs:element name="Source" type="common:OrganisationSchemeReferenceType" minOccurs="0"/>
+					<xs:element name="Target" type="common:OrganisationSchemeReferenceType" minOccurs="0"/>
 					<xs:element name="ItemMap" type="SingleValueMappingType" minOccurs="0" maxOccurs="unbounded"/>
 				</xs:sequence>
 				<xs:attribute name="urn" type="common:OrganisationSchemeMapUrnType" use="optional"/>
@@ -86,8 +86,8 @@
 					<xs:element ref="common:Link" minOccurs="0" maxOccurs="unbounded"/>
 					<xs:element ref="common:Name" maxOccurs="unbounded"/>
 					<xs:element ref="common:Description" minOccurs="0" maxOccurs="unbounded"/>
-					<xs:element name="Source" type="common:CategorySchemeReferenceType"/>
-					<xs:element name="Target" type="common:CategorySchemeReferenceType"/>
+					<xs:element name="Source" type="common:CategorySchemeReferenceType" minOccurs="0"/>
+					<xs:element name="Target" type="common:CategorySchemeReferenceType" minOccurs="0"/>
 					<xs:element name="ItemMap" type="SingleValueMappingType" minOccurs="0" maxOccurs="unbounded"/>
 				</xs:sequence>
 				<xs:attribute name="urn" type="common:CategorySchemeMapUrnType" use="optional"/>
@@ -106,8 +106,8 @@
 					<xs:element ref="common:Link" minOccurs="0" maxOccurs="unbounded"/>
 					<xs:element ref="common:Name" maxOccurs="unbounded"/>
 					<xs:element ref="common:Description" minOccurs="0" maxOccurs="unbounded"/>
-					<xs:element name="Source" type="common:ConceptSchemeReferenceType"/>
-					<xs:element name="Target" type="common:ConceptSchemeReferenceType"/>
+					<xs:element name="Source" type="common:ConceptSchemeReferenceType" minOccurs="0"/>
+					<xs:element name="Target" type="common:ConceptSchemeReferenceType" minOccurs="0"/>
 					<xs:element name="ItemMap" type="SingleValueMappingType" minOccurs="0" maxOccurs="unbounded"/>
 				</xs:sequence>
 				<xs:attribute name="urn" type="common:ConceptSchemeMapUrnType" use="optional"/>
@@ -126,8 +126,8 @@
 					<xs:element ref="common:Link" minOccurs="0" maxOccurs="unbounded"/>
 					<xs:element ref="common:Name" maxOccurs="unbounded"/>
 					<xs:element ref="common:Description" minOccurs="0" maxOccurs="unbounded"/>
-					<xs:element name="Source" type="common:ReportingTaxonomyReferenceType"/>
-					<xs:element name="Target" type="common:ReportingTaxonomyReferenceType"/>
+					<xs:element name="Source" type="common:ReportingTaxonomyReferenceType" minOccurs="0"/>
+					<xs:element name="Target" type="common:ReportingTaxonomyReferenceType" minOccurs="0"/>
 					<xs:element name="ItemMap" type="SingleValueMappingType" minOccurs="0" maxOccurs="unbounded"/>
 				</xs:sequence>
 				<xs:attribute name="urn" type="common:ReportingTaxonomyMapUrnType" use="optional"/>
@@ -159,14 +159,14 @@
 		<xs:complexContent>
 			<xs:extension base="StructureMapBaseType">
 				<xs:sequence>
-					<xs:element name="Source" type="common:StructureOrUsageReferenceType">
+					<xs:element name="Source" type="common:StructureOrUsageReferenceType" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>Source provides a reference to a structure (data or metadata) or a structure usage (dataflow or metadataflow) from which components defined by the actual structure are to be mapped.</xs:documentation>
+							<xs:documentation>Source provides a reference to a structure (data or metadata) or a structure usage (dataflow or metadataflow) from which components defined by the actual structure are to be mapped. It is mandatory unless the structure map is an external reference (isExternalReference="true"), in which case it may be omitted.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="Target" type="common:StructureOrUsageReferenceType">
+					<xs:element name="Target" type="common:StructureOrUsageReferenceType" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>Target provides a reference to a structure (data or metadata) or a structure usage (dataflow or metadataflow) to which components from the source are to be mapped.</xs:documentation>
+							<xs:documentation>Target provides a reference to a structure (data or metadata) or a structure usage (dataflow or metadataflow) to which components from the source are to be mapped. It is mandatory unless the structure map is an external reference (isExternalReference="true"), in which case it may be omitted.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 					<xs:element name="EpochMap" type="EpochMapType" minOccurs="0" maxOccurs="unbounded">
@@ -385,11 +385,11 @@
 		<xs:complexContent>
 			<xs:extension base="RepresentationMapBaseType">
 				<xs:sequence>
-					<xs:choice maxOccurs="unbounded">
+					<xs:choice minOccurs="0" maxOccurs="unbounded">
 						<xs:element name="SourceCodelist" type="common:AnyCodelistReferenceType"/>
 						<xs:element name="SourceDataType" type="common:DataType"/>
 					</xs:choice>
-					<xs:choice maxOccurs="unbounded">
+					<xs:choice minOccurs="0" maxOccurs="unbounded">
 						<xs:element name="TargetCodelist" type="common:AnyCodelistReferenceType"/>
 						<xs:element name="TargetDataType" type="common:DataType"/>
 					</xs:choice>

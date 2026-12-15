@@ -55,9 +55,9 @@
 						</xs:unique>
 					</xs:element>
 				</xs:sequence>
-				<xs:attribute name="hasFormalLevels" type="xs:boolean" use="required">
+				<xs:attribute name="hasFormalLevels" type="xs:boolean" use="optional">
 					<xs:annotation>
-						<xs:documentation>If “true”, this indicates a hierarchy where the structure is arranged in levels of detail from the broadest to the most detailed level. If “false”, this indicates a hierarchy structure where the items in the hierarchy have no formal level structure.</xs:documentation>
+						<xs:documentation>If “true”, this indicates a hierarchy where the structure is arranged in levels of detail from the broadest to the most detailed level. If “false”, this indicates a hierarchy structure where the items in the hierarchy have no formal level structure. It is mandatory unless the hierarchy is an external reference (isExternalReference="true"), in which case it may be omitted.</xs:documentation>
 					</xs:annotation>
 				</xs:attribute>
 			</xs:extension>
@@ -210,14 +210,14 @@
 		<xs:complexContent>
 			<xs:extension base="common:MaintainableType">
 				<xs:sequence>
-					<xs:element name="LinkedHierarchy" type="common:HierarchyReferenceType">
+					<xs:element name="LinkedHierarchy" type="common:HierarchyReferenceType" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>The associated hierarchy.</xs:documentation>
+							<xs:documentation>The associated hierarchy. It is mandatory unless the hierarchy association is an external reference (isExternalReference="true"), in which case it may be omitted.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
-					<xs:element name="LinkedObject" type="common:UrnReferenceType">
+					<xs:element name="LinkedObject" type="common:UrnReferenceType" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>Associates the Identifiable Artefact that needs the Hierarchy.</xs:documentation>
+							<xs:documentation>Associates the Identifiable Artefact that needs the Hierarchy. It is mandatory unless the hierarchy association is an external reference (isExternalReference="true"), in which case it may be omitted.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 					<xs:element name="ContextObject" type="common:UrnReferenceType" minOccurs="0">
